@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSim India | Market Watch</title>
+
+<style>
+:root {
+  --bg:#0b1220;
+  --panel:#131f30;
+  --card:#1a2a3e;
+  --border:#2a3d54;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --green:#22c55e;
+  --red:#f87171;
+  --blue:#38bdf8;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px 6%;
+  background:#101b2b;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo {font-size:23px;font-weight:bold}
+.logo span {color:var(--green)}
+header small {color:var(--muted)}
+main {max-width:1200px;margin:auto;padding:25px 18px}
+h2 {margin-top:0}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:20px 0;
+}
+input,select,button {
+  padding:12px 14px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  font-size:14px;
+}
+input {flex:1;min-width:180px}
+button {
+  background:#087f69;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover {background:#059669}
+.market-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:15px;
+}
+.card .label {color:var(--muted);font-size:14px}
+.card h2 {font-size:29px;margin:12px 0}
+.change {font-size:14px}
+.positive {color:var(--green)}
+.negative {color:var(--red)}
+.neutral {color:var(--muted)}
+.status {
+  padding:14px;
+  margin:20px 0;
+  border-radius:10px;
+  background:#17283b;
+  color:#fbbf24;
+  font-size:13px;
+}
+.table-wrap {
+  overflow-x:auto;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+table {width:100%;border-collapse:collapse;min-width:600px}
+th,td {
+  padding:15px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+th {color:var(--muted);font-size:13px}
+td {font-size:14px}
+tr:last-child td {border-bottom:0}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:30px 15px;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FinSim <span>India</span></div>
+  <small>NSE • BSE Market Watch</small>
+</header>
+
+<main>
+
+  <h2>Indian Stock Market</h2>
+  <p style="color:#94a3b8">
+    Market dashboard powered by your authorised market-data feed.
+  </p>
+
+  <div class="market-grid">
+    <div class="card">
+      <div class="label">NIFTY 50</div>
+      <h2 id="niftyPrice">--</h2>
+      <div id="niftyChange" class="change neutral">Awaiting data</div>
+    </div>
+
+    <div class="card">
+      <div class="label">SENSEX</div>
+      <h2 id="sensexPrice">--</h2>
+      <div id="sensexChange" class="change neutral">Awaiting data</div>
+    </div>
+
+    <div class="card">
+      <div class="label">Market Feed</div>
+      <h2 id="feedStatus" style="font-size:20px">Checking...</h2>
+      <div id="lastUpdated" class="change neutral">Not updated</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" placeholder="Search stock symbol..." />
+    <select id="exchange">
+      <option value="ALL">All Exchanges</option>
+      <option value="NSE">NSE</option>
+      <option value="BSE">BSE</option>
+    </select>
+    <button onclick="loadMarketData()">Refresh Prices</button>
+  </div>
+
+  <div id="status" class="status">
+    Connecting to market data...
+  </div>
+
+  <h2>Stock Quotes</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Exchange</th>
+          <th>Price</th>
+          <th>Change</th>
+          <th>Change %</th>
+        </tr>
+      </thead>
+      <tbody id="quotes">
+        <tr>
+          <td colspan="5">Loading quotes...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  FinSim India • Educational market dashboard.
+  Prices depend on your configured data provider.
+  Not investment advice.
+</footer>
+
+<script>
+const DATA_URL = "./data/market-quotes.json";
+let marketQuotes = [];
+
+function formatPrice(value) {
+  return Number(value).toLocaleString("en-IN", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+}
+
+function formatChange(value) {
+  const number = Number(value);
+  return (number >= 0 ? "+" : "") + formatPrice(number);
+}
+
+function setIndex(priceId, changeId, quote) {
+  const price = document.getElementById(priceId);
+  const change = document.getElementById(changeId);
+
+  if (!quote || !Number.isFinite(Number(quote.price))) {
+    price.textContent = "--";
+    change.textContent = "Awaiting authorised data";
+    change.className = "change neutral";
+    return;
+  }
+
+  const difference = Number(quote.change || 0);
+
+  price.textContent = formatPrice(quote.price);
+  change.textContent =
+    formatChange(difference) + " (" +
+    Number(quote.changePercent || 0).toFixed(2) + "%)";
+
+  change.className =
+    "change " + (difference >= 0 ? "positive" : "negative");
+}
+
+function renderQuotes() {
+  const search = document.getElementById("search")
+    .value.toLowerCase();
+
+  const exchange = document.getElementById("exchange").value;
+
+  const filtered = marketQuotes.filter(stock => {
+    const symbol = String(stock.symbol || stock.name || "").toLowerCase();
+
+    return symbol.includes(search) &&
+      (exchange === "ALL" || stock.exchange === exchange);
+  });
+
+  const tbody = document.getElementById("quotes");
+  tbody.replaceChildren();
+
+  if (!filtered.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 5;
+    cell.textContent = "No authorised quotes available.";
+    row.appendChild(cell);
+    tbody.appendChild(row);
+    return;
+  }
+
+  filtered.forEach(stock => {
+    const price = Number(stock.price);
+    if (!Number.isFinite(price)) return;
+
+    const change = Number(stock.change || 0);
+    const percent = Number(stock.changePercent || 0);
+
+    const row = document.createElement("tr");
+
+    const values = [
+      stock.symbol || stock.name || "Unknown",
+      stock.exchange || "NSE",
+      "₹" + formatPrice(price),
+      formatChange(change),
+      (percent >= 0 ? "+" : "") + percent.toFixed(2) + "%"
+    ];
+
+    values.forEach((value, index) => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+
+      if (index >= 3) {
+        cell.className =
+          change >= 0 ? "positive" : "negative";
+      }
+
+      row.appendChild(cell);
+    });
+
+    tbody.appendChild(row);
+  });
+}
+
+async function loadMarketData() {
+  const status = document.getElementById("status");
+  const feedStatus = document.getElementById("feedStatus");
+
+  status.textContent = "Fetching authorised market data...";
+  feedStatus.textContent = "Checking...";
+
+  try {
+    const response = await fetch(
+      DATA_URL + "?t=" + Date.now(),
+      {cache:"no-store"}
+    );
+
+    if (!response.ok) {
+      throw new Error("Market data file could not be loaded.");
+    }
+
+    const data = await response.json();
+
+    marketQuotes = Array.isArray(data.quotes)
+      ? data.quotes
+      : [];
+
+    const nifty = marketQuotes.find(q =>
+      ["NIFTY", "NIFTY 50", "NIFTY50"].includes(
+        String(q.symbol || "").toUpperCase()
+      )
+    );
+
+    const sensex = marketQuotes.find(q =>
+      ["SENSEX", "BSE SENSEX"].includes(
+        String(q.symbol || "").toUpperCase()
+      )
+    );
+
+    setIndex("niftyPrice", "niftyChange", nifty);
+    setIndex("sensexPrice", "sensexChange", sensex);
+
+    feedStatus.textContent = marketQuotes.length
+      ? "Data available"
+      : "No prices";
+
+    document.getElementById("lastUpdated").textContent =
+      data.dataDate
+        ? "Data date: " + data.dataDate
+        : "No data date supplied";
+
+    if (marketQuotes.length) {
+      status.textContent =
+        "Feed status: " + (data.status || "Available");
+    } else {
+      status.textContent =
+        "No authorised prices yet. Configure your licensed NSE/BSE feed.";
+    }
+
+    renderQuotes();
+
+  } catch (error) {
+    marketQuotes = [];
+    renderQuotes();
+
+    feedStatus.textContent = "Unavailable";
+    status.textContent = error.message;
+  }
+}
+
+document.getElementById("search")
+  .addEventListener("input", renderQuotes);
+
+document.getElementById("exchange")
+  .addEventListener("change", renderQuotes);
+
+loadMarketData();
+setInterval(loadMarketData, 60000);
+</script>
+
+</body>
+</html>
