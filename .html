@@ -1,0 +1,1020 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071018">
+<title>FinSim India — Market Terminal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#071018;
+  --panel:#10212e;
+  --panel2:#142a38;
+  --line:rgba(151,190,207,.14);
+  --text:#edf7f8;
+  --muted:#8ba4b0;
+  --mint:#5cf2c2;
+  --teal:#16c8b2;
+  --cyan:#66d9ee;
+  --green:#52e0a2;
+  --red:#ff7189;
+  --radius:20px;
+  --shadow:0 22px 70px rgba(0,0,0,.28);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:Manrope,Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 12% -12%,rgba(24,179,163,.16),transparent 65%),
+    radial-gradient(720px 460px at 100% 8%,rgba(53,151,191,.13),transparent 62%),
+    linear-gradient(145deg,#071018,#091722 48%,#071018);
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.17;
+  background-image:
+    linear-gradient(rgba(134,180,194,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(134,180,194,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,black,transparent 86%);
+}
+
+button,input,select { font:inherit; }
+
+.app {
+  position:relative;
+  max-width:1500px;
+  margin:auto;
+  padding:0 34px 35px;
+}
+
+.topbar {
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-mark {
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  color:#06221e;
+  font-weight:900;
+  font-size:20px;
+  background:linear-gradient(140deg,var(--mint),#18b9aa);
+  box-shadow:0 0 28px rgba(61,230,190,.3);
+}
+
+.brand-name {
+  font-weight:800;
+  font-size:19px;
+  letter-spacing:-.7px;
+}
+
+.brand-name span { color:var(--mint); }
+
+.brand-sub {
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.nav {
+  display:flex;
+  gap:8px;
+}
+
+.nav a {
+  text-decoration:none;
+  color:var(--muted);
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.nav a:hover,.nav a.active {
+  color:var(--mint);
+  background:rgba(92,242,194,.09);
+}
+
+.pill {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+}
+
+.dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#eac77b;
+}
+
+.dot.ok {
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
+
+.dot.bad { background:var(--red); }
+
+.icon-btn {
+  width:40px;
+  height:40px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  color:var(--text);
+  cursor:pointer;
+  font-size:18px;
+}
+
+.hero {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:20px;
+  margin:35px 0 25px;
+}
+
+.eyebrow {
+  color:var(--mint);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:800;
+}
+
+h1 {
+  font-size:clamp(30px,4vw,46px);
+  letter-spacing:-2px;
+  line-height:1.1;
+  margin:10px 0;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+.hero-meta {
+  text-align:right;
+  color:var(--muted);
+  font:11px "DM Mono",monospace;
+  line-height:1.8;
+}
+
+.hero-meta strong {
+  display:block;
+  color:var(--text);
+  font-size:13px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.panel {
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:linear-gradient(145deg,rgba(18,37,51,.96),rgba(10,24,34,.95));
+  box-shadow:var(--shadow);
+}
+
+.panel:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.035),transparent 35%);
+}
+
+.index-card {
+  padding:22px;
+  min-height:168px;
+}
+
+.index-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.index-label {
+  font-size:11px;
+  color:var(--muted);
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.index-tag {
+  font:10px "DM Mono",monospace;
+  color:var(--muted);
+  padding:6px 9px;
+  border:1px solid var(--line);
+  border-radius:7px;
+}
+
+.index-value {
+  font:700 29px "DM Mono",monospace;
+  letter-spacing:-1px;
+  margin:18px 0 8px;
+}
+
+.index-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.index-change {
+  font:11px "DM Mono",monospace;
+  color:var(--muted);
+}
+
+.index-note {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.accent-line {
+  position:absolute;
+  bottom:0;
+  left:0;
+  height:2px;
+  width:100%;
+  background:linear-gradient(90deg,var(--teal),transparent);
+}
+
+.accent-line.cyan {
+  background:linear-gradient(90deg,var(--cyan),transparent);
+}
+
+.accent-line.gold {
+  background:linear-gradient(90deg,#eac77b,transparent);
+}
+
+.content-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.8fr) minmax(275px,.85fr);
+  gap:16px;
+  margin-top:18px;
+}
+
+.watch-panel { padding:23px; }
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.section-title {
+  font-size:16px;
+  font-weight:800;
+}
+
+.section-sub {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.tools {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+input,select {
+  background:#0a1924;
+  border:1px solid var(--line);
+  border-radius:10px;
+  color:var(--text);
+  padding:11px 12px;
+  font-size:11px;
+  outline:none;
+}
+
+input { width:190px; }
+
+input:focus,select:focus {
+  border-color:var(--mint);
+  box-shadow:0 0 0 3px rgba(92,242,194,.08);
+}
+
+.btn {
+  border:1px solid rgba(92,242,194,.3);
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--mint),#23c9b4);
+  color:#05251f;
+  font-size:11px;
+  font-weight:900;
+  padding:11px 15px;
+  cursor:pointer;
+  box-shadow:0 7px 22px rgba(32,207,175,.13);
+  transition:.2s;
+}
+
+.btn:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+}
+
+.btn.secondary {
+  background:#102431;
+  color:var(--text);
+  border-color:var(--line);
+  box-shadow:none;
+}
+
+.table-wrap {
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:13px;
+}
+
+table {
+  width:100%;
+  min-width:650px;
+  border-collapse:collapse;
+}
+
+thead { background:rgba(5,17,25,.7); }
+
+th {
+  padding:14px;
+  text-align:right;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+th:first-child,td:first-child { text-align:left; }
+
+td {
+  padding:15px 14px;
+  border-top:1px solid rgba(151,190,207,.08);
+  text-align:right;
+  font:11px "DM Mono",monospace;
+}
+
+td:first-child {
+  font-family:Manrope,sans-serif;
+  font-weight:800;
+}
+
+.symbol-sub {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:4px;
+}
+
+.positive { color:var(--green)!important; }
+.negative { color:var(--red)!important; }
+
+.empty {
+  padding:38px 15px!important;
+  text-align:center!important;
+  color:var(--muted)!important;
+  font:12px Manrope,sans-serif!important;
+  line-height:1.8;
+}
+
+.empty strong {
+  display:block;
+  color:var(--text);
+  font-size:14px;
+}
+
+.side-stack {
+  display:grid;
+  gap:16px;
+  align-content:start;
+}
+
+.side-panel { padding:21px; }
+
+.side-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
+}
+
+.side-heading h2 {
+  font-size:14px;
+  margin:0;
+}
+
+.mini-status {
+  font-size:9px;
+  color:#eac77b;
+  letter-spacing:1px;
+  font-weight:900;
+}
+
+.metric {
+  padding:14px 0;
+  border-top:1px solid var(--line);
+}
+
+.metric-row {
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+}
+
+.metric-row span { color:var(--muted); }
+
+.metric-row strong {
+  font:12px "DM Mono",monospace;
+}
+
+.bar {
+  height:5px;
+  background:#213744;
+  border-radius:99px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.bar span {
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--teal),var(--mint));
+  border-radius:99px;
+  transition:width .4s;
+}
+
+.data-note {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+.data-note code {
+  color:var(--mint);
+  font:10px "DM Mono",monospace;
+  overflow-wrap:anywhere;
+}
+
+.statusline {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:14px;
+}
+
+.footer {
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:10px;
+  padding:23px 4px 0;
+}
+
+@media(max-width:1000px) {
+  .nav { display:none; }
+  .content-grid { grid-template-columns:1fr; }
+  .side-stack { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:680px) {
+  .app { padding:0 15px 25px; }
+  .topbar { min-height:72px; }
+  .top-actions .pill { display:none; }
+  .hero { display:block; }
+  .hero-meta { text-align:left; margin-top:16px; }
+  .grid { grid-template-columns:1fr; }
+  .index-card { min-height:145px; }
+  .side-stack { grid-template-columns:1fr; }
+  .section-head { display:block; }
+  .tools { margin-top:14px; }
+  input { flex:1; width:100%; }
+  .footer { display:block; }
+  .footer span { display:block; margin-top:8px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">F</div>
+    <div>
+      <div class="brand-name">FinSim <span>India</span></div>
+      <div class="brand-sub">Market intelligence</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a class="active" href="#overview">Overview</a>
+    <a href="#watchlist">Markets</a>
+    <a href="#insights">Insights</a>
+  </nav>
+
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="pill">
+      <span class="dot" id="connectionDot"></span>
+      <span id="connectionLabel">FEED NOT CONNECTED</span>
+    </div>
+    <button class="icon-btn" id="topRefresh" title="Refresh">↻</button>
+  </div>
+</header>
+
+<section class="hero" id="overview">
+  <div>
+    <div class="eyebrow">Your market command centre</div>
+    <h1>Market overview<span style="color:var(--mint)">.</span></h1>
+    <p>Track Indian markets with a clearer view of the numbers that matter.</p>
+  </div>
+
+  <div class="hero-meta">
+    <strong id="today">—</strong>
+    <span id="clock">—</span><br>
+    <span>INDIA · IST</span>
+  </div>
+</section>
+
+<section class="grid">
+  <article class="panel index-card">
+    <div class="index-top">
+      <span class="index-label">NIFTY 50</span>
+      <span class="index-tag">NSE · INDEX</span>
+    </div>
+    <div class="index-value" id="nifty">—</div>
+    <div class="index-bottom">
+      <span class="index-change" id="niftyChange">Waiting for verified feed</span>
+      <span class="index-note">Provider value</span>
+    </div>
+    <div class="accent-line"></div>
+  </article>
+
+  <article class="panel index-card">
+    <div class="index-top">
+      <span class="index-label">SENSEX</span>
+      <span class="index-tag">BSE · INDEX</span>
+    </div>
+    <div class="index-value" id="sensex">—</div>
+    <div class="index-bottom">
+      <span class="index-change" id="sensexChange">Waiting for verified feed</span>
+      <span class="index-note">Provider value</span>
+    </div>
+    <div class="accent-line cyan"></div>
+  </article>
+
+  <article class="panel index-card">
+    <div class="index-top">
+      <span class="index-label">Exchange status</span>
+      <span class="index-tag">MARKET</span>
+    </div>
+    <div class="index-value" id="marketStatus" style="font-size:25px">—</div>
+    <div class="index-bottom">
+      <span class="index-change" id="marketStatusNote">Awaiting provider status</span>
+      <span class="index-note">Not guessed locally</span>
+    </div>
+    <div class="accent-line gold"></div>
+  </article>
+</section>
+
+<section class="content-grid">
+  <article class="panel watch-panel" id="watchlist">
+
+    <div class="section-head">
+      <div>
+        <div class="section-title">Market watchlist</div>
+        <div class="section-sub">Verified quotes from your configured data provider</div>
+      </div>
+
+      <div class="tools">
+        <input id="search" type="search" placeholder="Find a symbol…">
+        <select id="exchange">
+          <option value="ALL">All exchanges</option>
+          <option value="NSE">NSE</option>
+          <option value="BSE">BSE</option>
+        </select>
+        <button class="btn" id="refreshButton">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company / Symbol</th>
+            <th>Exchange</th>
+            <th>Price (₹)</th>
+            <th>Change</th>
+            <th>Change %</th>
+            <th>Updated</th>
+          </tr>
+        </thead>
+        <tbody id="quotes">
+          <tr>
+            <td colspan="6" class="empty">
+              <strong>Waiting for market data</strong>
+              Connect an authorised market-data backend to display genuine prices.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="statusline">
+      <span class="dot" id="statusDot"></span>
+      <span id="status">No market-data endpoint configured.</span>
+    </div>
+  </article>
+
+  <aside class="side-stack" id="insights">
+
+    <section class="panel side-panel">
+      <div class="side-heading">
+        <h2>Market pulse</h2>
+        <span class="mini-status" id="pulseTag">NO DATA</span>
+      </div>
+
+      <div class="metric">
+        <div class="metric-row">
+          <span>Advancing stocks</span>
+          <strong id="advancers">—</strong>
+        </div>
+        <div class="bar"><span id="advancersBar"></span></div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-row">
+          <span>Declining stocks</span>
+          <strong id="decliners">—</strong>
+        </div>
+        <div class="bar"><span id="declinersBar"></span></div>
+      </div>
+
+      <p class="data-note" id="pulseNote">
+        Market breadth will appear when your provider supplies advancing and declining counts.
+      </p>
+    </section>
+
+    <section class="panel side-panel">
+      <div class="side-heading">
+        <h2>Data connection</h2>
+        <span class="mini-status">SETUP</span>
+      </div>
+
+      <p class="data-note">
+        Add your secure backend address to <code>API_URL</code> inside this HTML file.
+        Keep provider API keys on the backend, never in public website code.
+      </p>
+
+      <p class="data-note">
+        Auto-refresh: <strong style="color:var(--mint)">60 seconds</strong><br>
+        Refresh runs while this page is open.
+      </p>
+
+      <button class="btn secondary" id="retryButton">Test connection</button>
+    </section>
+
+  </aside>
+</section>
+
+<footer class="footer">
+  <strong>FINSIM INDIA</strong>
+  <span>Educational market dashboard · Data subject to provider permissions · Not a trading platform</span>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/*
+  CONFIGURATION
+
+  Add your secure backend endpoint below.
+  Do not put a private market-data API key in this public HTML file.
+
+  Expected JSON response format:
+
+  {
+    "status": "ok",
+    "updatedAt": "2026-12-01T10:00:00+05:30",
+    "marketStatus": "OPEN",
+    "indices": {
+      "NIFTY 50": {"price": 26000, "change": 100},
+      "SENSEX": {"price": 85000, "change": 250}
+    },
+    "marketBreadth": {
+      "advancing": 1200,
+      "declining": 900
+    },
+    "quotes": [
+      {
+        "symbol": "RELIANCE",
+        "name": "Reliance Industries",
+        "exchange": "NSE",
+        "price": 1500,
+        "change": 10,
+        "changePercent": 0.67,
+        "updatedAt": "10:00:00"
+      }
+    ]
+  }
+*/
+
+const API_URL = "";
+const REFRESH_INTERVAL_MS = 60000;
+
+let allQuotes = [];
+
+const $ = id => document.getElementById(id);
+
+const money = value => Number(value).toLocaleString("en-IN", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+// Live clock in Indian Standard Time.
+function updateClock() {
+  const now = new Date();
+
+  $("today").textContent = new Intl.DateTimeFormat("en-IN", {
+    weekday:"long",
+    day:"2-digit",
+    month:"long",
+    year:"numeric",
+    timeZone:"Asia/Kolkata"
+  }).format(now);
+
+  $("clock").textContent = new Intl.DateTimeFormat("en-IN", {
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hour12:true,
+    timeZone:"Asia/Kolkata"
+  }).format(now);
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+function setChange(element, value) {
+  const number = Number(value);
+
+  element.textContent =
+    (number > 0 ? "+" : "") + money(number) + " points";
+
+  element.className = "index-change " +
+    (number > 0 ? "positive" : number < 0 ? "negative" : "");
+}
+
+function renderQuotes() {
+  const query = $("search").value.trim().toUpperCase();
+  const exchange = $("exchange").value;
+
+  const rows = allQuotes.filter(q =>
+    (exchange === "ALL" || q.exchange === exchange) &&
+    (
+      String(q.symbol).toUpperCase().includes(query) ||
+      String(q.name || "").toUpperCase().includes(query)
+    )
+  );
+
+  if (!rows.length) {
+    $("quotes").innerHTML = `
+      <tr>
+        <td colspan="6" class="empty">
+          <strong>No matching verified quotes</strong>
+          Try another symbol or connect a data feed.
+        </td>
+      </tr>`;
+    return;
+  }
+
+  $("quotes").innerHTML = rows.map(q => {
+    const change = Number(q.change);
+    const changePct = Number(q.changePercent);
+
+    const cls = change > 0
+      ? "positive"
+      : change < 0 ? "negative" : "";
+
+    return `
+      <tr>
+        <td>
+          ${escapeHTML(q.name || q.symbol)}
+          <span class="symbol-sub">${escapeHTML(q.symbol)}</span>
+        </td>
+        <td>${escapeHTML(q.exchange)}</td>
+        <td>₹${money(q.price)}</td>
+        <td class="${cls}">
+          ${change > 0 ? "+" : ""}${money(change)}
+        </td>
+        <td class="${cls}">
+          ${changePct > 0 ? "+" : ""}${changePct.toFixed(2)}%
+        </td>
+        <td>${escapeHTML(q.updatedAt || "—")}</td>
+      </tr>`;
+  }).join("");
+}
+
+function setConnection(ok, message) {
+  $("connectionDot").className = "dot " + (ok ? "ok" : "bad");
+  $("statusDot").className = "dot " + (ok ? "ok" : "bad");
+
+  $("connectionLabel").textContent =
+    ok ? "DATA CONNECTED" : "FEED NOT CONNECTED";
+
+  $("status").textContent = message;
+}
+
+async function loadQuotes() {
+  if (!API_URL.trim()) {
+    setConnection(
+      false,
+      "API not configured. Add your authorised backend URL to API_URL to load genuine prices."
+    );
+    $("marketStatusNote").textContent =
+      "Configure a verified data provider";
+    return;
+  }
+
+  setConnection(false, "Connecting to market-data provider…");
+
+  try {
+    const response = await fetch(API_URL, {
+      cache:"no-store",
+      headers:{"Accept":"application/json"}
+    });
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (data.status !== "ok" || !Array.isArray(data.quotes)) {
+      throw new Error("Invalid provider response");
+    }
+
+    allQuotes = data.quotes.filter(q =>
+      q &&
+      q.symbol &&
+      ["NSE","BSE"].includes(q.exchange) &&
+      Number.isFinite(Number(q.price)) &&
+      Number(q.price) > 0 &&
+      Number.isFinite(Number(q.change)) &&
+      Number.isFinite(Number(q.changePercent))
+    );
+
+    const nifty = data.indices && data.indices["NIFTY 50"];
+    const sensex = data.indices && data.indices["SENSEX"];
+
+    if (nifty && Number.isFinite(Number(nifty.price))) {
+      $("nifty").textContent = money(nifty.price);
+      setChange($("niftyChange"), nifty.change);
+    }
+
+    if (sensex && Number.isFinite(Number(sensex.price))) {
+      $("sensex").textContent = money(sensex.price);
+      setChange($("sensexChange"), sensex.change);
+    }
+
+    $("marketStatus").textContent =
+      String(data.marketStatus || "Unknown").toUpperCase();
+
+    $("marketStatusNote").textContent =
+      "Supplied by data provider";
+
+    const breadth = data.marketBreadth;
+
+    if (
+      breadth &&
+      Number.isFinite(Number(breadth.advancing)) &&
+      Number.isFinite(Number(breadth.declining))
+    ) {
+      const advancing = Math.max(0, Number(breadth.advancing));
+      const declining = Math.max(0, Number(breadth.declining));
+      const total = advancing + declining || 1;
+
+      $("advancers").textContent =
+        advancing.toLocaleString("en-IN");
+
+      $("decliners").textContent =
+        declining.toLocaleString("en-IN");
+
+      $("advancersBar").style.width =
+        (advancing / total * 100) + "%";
+
+      $("declinersBar").style.width =
+        (declining / total * 100) + "%";
+
+      $("pulseTag").textContent = "DATA LOADED";
+      $("pulseNote").textContent =
+        "Market breadth supplied by your provider.";
+    }
+
+    renderQuotes();
+
+    setConnection(
+      true,
+      "Verified quotes: " + allQuotes.length +
+      " · Last checked " + new Date().toLocaleTimeString("en-IN")
+    );
+
+  } catch (error) {
+    setConnection(
+      false,
+      "Market data unavailable: " + error.message
+    );
+  }
+}
+
+// Manual refresh controls.
+$("refreshButton").addEventListener("click", loadQuotes);
+$("topRefresh").addEventListener("click", loadQuotes);
+$("retryButton").addEventListener("click", loadQuotes);
+
+// Search and exchange filter.
+$("search").addEventListener("input", renderQuotes);
+$("exchange").addEventListener("change", renderQuotes);
+
+// Initial load.
+loadQuotes();
+
+// Automatic refresh every 60 seconds, all day while the page is open.
+setInterval(() => {
+  if (!document.hidden && navigator.onLine) {
+    loadQuotes();
+  }
+}, REFRESH_INTERVAL_MS);
+
+// Refresh when returning to the browser tab.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) loadQuotes();
+});
+
+// Retry when internet connection returns.
+window.addEventListener("online", loadQuotes);
+</script>
+</body>
+</html>
