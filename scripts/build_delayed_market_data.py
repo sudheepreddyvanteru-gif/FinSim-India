@@ -7,6 +7,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 OUT="data/market-quotes.json"
+HISTORY_DIR="data/history"
 MIN_LAG=31
 INDIA=ZoneInfo("Asia/Kolkata")
 HEADERS={"User-Agent":"Mozilla/5.0 (compatible; FinSimIndia-Education/1.0)",
@@ -119,12 +120,18 @@ def equity(payload,exchange,d):
         name=get(r,("FinInstrmNm","SC_NAME","SCRIP_NAME","Security Name","Company Name","NAME")) or s
         close=num(get(r,("ClsPric","CLOSE","CLOSE_PRICE","Close Price","Closing Price")))
         prev=num(get(r,("PrvsClsgPric","PREVCLOSE","PREV_CLOSE","Previous Close","Prev Close")))
+        opening=num(get(r,("OpnPric","OPEN","OPEN_PRICE","Open Price","Opening Price")))
+        high=num(get(r,("HghPric","HIGH","HIGH_PRICE","High Price")))
+        low=num(get(r,("LwPric","LOW","LOW_PRICE","Low Price")))
         if not s or close is None or close<=0: continue
         change=close-prev if prev not in (None,0) else None
         key=exchange+":"+s
         item={"key":key,"exchange":exchange,"symbol":s,"name":name,"sector":sector_for(s,name),
           "type":"equity","series":series,"price":round(close,4),
           "previousClose":round(prev,4) if prev is not None else None,
+          "open":round(opening,4) if opening is not None else None,
+          "high":round(high,4) if high is not None else None,
+          "low":round(low,4) if low is not None else None,
           "change":round(change,4) if change is not None else None,
           "changePercent":round(change/prev*100,6) if change is not None else None,
           "date":d.isoformat(),"source":"Official "+exchange+" historical cash-equity bhavcopy"}
@@ -155,6 +162,9 @@ def index(payload,exchange,name,d):
     if not chosen: raise RuntimeError("No "+name+" record in "+exchange+" index data")
     close=num(get(chosen,("Closing Index Value","Close","Closing Value","ClosingIndexValue")))
     prev=num(get(chosen,("Previous Closing Index Value","Previous Close","Prev Close","Previous Closing Index")))
+    opening=num(get(chosen,("Open Index Value","Open","Opening Value")))
+    high=num(get(chosen,("High Index Value","High","Highest Value")))
+    low=num(get(chosen,("Low Index Value","Low","Lowest Value")))
     change=num(get(chosen,("Points Change","Change","PointsChange")))
     pct=num(get(chosen,("Change (%)","Change(%)","% Change","Percentage Change","Percent Change","ChangePercent")))
     if close is None or close<=0: raise RuntimeError(name+" close value missing")
@@ -164,6 +174,9 @@ def index(payload,exchange,name,d):
     sym="^NSEI" if exchange=="NSE" else "^BSESN"
     return {"key":"INDEX:"+sym,"exchange":exchange,"symbol":sym,"type":"index","price":round(close,4),
       "previousClose":round(prev,4) if prev is not None else None,
+      "open":round(opening,4) if opening is not None else None,
+      "high":round(high,4) if high is not None else None,
+      "low":round(low,4) if low is not None else None,
       "change":round(change,4) if change is not None else None,
       "changePercent":round(pct,6) if pct is not None else None,
       "date":d.isoformat(),"source":"Official "+exchange+" historical index report"}
@@ -178,6 +191,9 @@ def all_nse_indices(payload,d):
         close=num(get(r,("Closing Index Value","Close","Closing Value","ClosingIndexValue")))
         if close is None or close<=0: continue
         previous=num(get(r,("Previous Closing Index Value","Previous Close","Prev Close","Previous Closing Index")))
+        opening=num(get(r,("Open Index Value","Open","Opening Value")))
+        high=num(get(r,("High Index Value","High","Highest Value")))
+        low=num(get(r,("Low Index Value","Low","Lowest Value")))
         change=num(get(r,("Points Change","Change","PointsChange")))
         pct=num(get(r,("Change (%)","Change(%)","% Change","Percentage Change","Percent Change","ChangePercent")))
         if previous is None and change is not None: previous=close-change
@@ -190,6 +206,9 @@ def all_nse_indices(payload,d):
         seen.add(key)
         result.append({"key":key,"exchange":"NSE","symbol":symbol,"name":name,"type":"index",
           "price":round(close,4),"previousClose":round(previous,4) if previous is not None else None,
+          "open":round(opening,4) if opening is not None else None,
+          "high":round(high,4) if high is not None else None,
+          "low":round(low,4) if low is not None else None,
           "change":round(change,4) if change is not None else None,
           "changePercent":round(pct,6) if pct is not None else None,
           "date":d.isoformat(),"source":"Official NSE historical index report"})
@@ -223,9 +242,25 @@ def main():
         d=start-timedelta(days=i)
         if d.weekday()>=5: continue
         try:
-            data=build(d); os.makedirs(os.path.dirname(OUT),exist_ok=True)
-            with open(OUT,"w",encoding="utf-8") as f: json.dump(data,f,ensure_ascii=False,separators=(",",":")); f.write("\n")
-            print("Published "+str(data["quoteCount"])+" quotes for "+data["dataDate"]+"; lag "+str(data["lagDays"])+" days.")
+            data=build(d)
+            os.makedirs(os.path.dirname(OUT),exist_ok=True)
+            os.makedirs(HISTORY_DIR,exist_ok=True)
+            def write_json(path,value):
+                with open(path,"w",encoding="utf-8") as f:
+                    json.dump(value,f,ensure_ascii=False,separators=(",",":")); f.write("\\n")
+            write_json(OUT,data)
+            # Preserve the most recent ten authorised trading-day snapshots for the 1W chart.
+            archive_path=os.path.join(HISTORY_DIR,data["dataDate"]+".json")
+            write_json(archive_path,data)
+            dates=sorted([name[:-5] for name in os.listdir(HISTORY_DIR)
+                          if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}\\.json",name)],reverse=True)
+            for old_date in dates[10:]:
+                try: os.remove(os.path.join(HISTORY_DIR,old_date+".json"))
+                except FileNotFoundError: pass
+            dates=dates[:10]
+            write_json(os.path.join(HISTORY_DIR,"index.json"),{
+                "schemaVersion":1,"updatedAt":datetime.now(timezone.utc).isoformat(),"dates":dates})
+            print("Published "+str(data["quoteCount"])+" quotes for "+data["dataDate"]+"; lag "+str(data["lagDays"])+" days; retained "+str(len(dates))+" history snapshots.")
             return 0
         except Exception as e: errors.append(d.isoformat()+": "+str(e))
     print("No complete NSE/BSE dataset found:\n"+"\n".join(errors))
