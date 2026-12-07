@@ -247,13 +247,13 @@ def main():
             os.makedirs(HISTORY_DIR,exist_ok=True)
             def write_json(path,value):
                 with open(path,"w",encoding="utf-8") as f:
-                    json.dump(value,f,ensure_ascii=False,separators=(",",":")); f.write("\\n")
+                    json.dump(value,f,ensure_ascii=False,separators=(",",":")); f.write("\n")
             write_json(OUT,data)
             # Preserve the most recent ten authorised trading-day snapshots for the 1W chart.
             archive_path=os.path.join(HISTORY_DIR,data["dataDate"]+".json")
             write_json(archive_path,data)
             dates=sorted([name[:-5] for name in os.listdir(HISTORY_DIR)
-                          if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}\\.json",name)],reverse=True)
+                          if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json",name)],reverse=True)
             for old_date in dates[10:]:
                 try: os.remove(os.path.join(HISTORY_DIR,old_date+".json"))
                 except FileNotFoundError: pass
