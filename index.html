@@ -692,7 +692,7 @@
     }
 
     const quoteDetailBackdrop=$('quoteDetailBackdrop');
-    const quoteDetailMoney=value=>Number.isFinite(Number(value))?formatINR(Number(value)):'—';
+    const quoteDetailMoney=value=>value!==null&&value!==undefined&&Number.isFinite(Number(value))?formatINR(Number(value)):'—';
     function drawQuoteDetailChart(points){
       const target=$('quoteDetailChart');
       const valid=points.filter(p=>Number.isFinite(Number(p.price))&&Number(p.price)>0);
