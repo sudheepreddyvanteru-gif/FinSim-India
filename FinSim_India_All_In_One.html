@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/FinSim-India/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/FinSim-India/icons/icon-192.png">
+  <meta name="theme-color" content="#0a1020">
+  <title>FinSim India</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1115;--panel:#121d22;--panel2:#18272d;--line:#293a40;--text:#eaf2f2;--muted:#91a5a8;--purple:#35b7a5;--purple2:#168f82;--green:#45d39a;--red:#ff7885;--shadow:0 18px 55px #0006}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple);outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.45}
+    .hidden{display:none!important}.muted{color:var(--muted)}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:10px;color:#82d9ce;font-weight:800}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.5px}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;color:white;font-size:18px;background:linear-gradient(140deg,var(--purple),var(--purple2));box-shadow:0 8px 24px #7067ef44}.brand small{display:block;font-size:9px;letter-spacing:1.7px;color:var(--muted);margin-top:3px;font-weight:750}
+    /* Authentication */
+    .auth-screen{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(390px,.9fr);background:var(--bg)}.auth-showcase{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,72px);background:radial-gradient(circle at 76% 18%,#35b7a540,transparent 30%),radial-gradient(circle at 12% 88%,#20bc9a25,transparent 32%),linear-gradient(145deg,#101a20,#183438 55%,#1d4542)}.auth-showcase:after{content:"";position:absolute;width:600px;height:600px;border:1px solid #ffffff18;border-radius:50%;right:-290px;top:22%;box-shadow:0 0 0 65px #ffffff08,0 0 0 130px #ffffff05}.auth-copy{position:relative;z-index:1;max-width:570px;margin:70px 0}.auth-copy h1{font-size:clamp(38px,5vw,66px);letter-spacing:-2.8px;line-height:1.02;margin:19px 0}.auth-copy p{max-width:430px;color:#c3cce0;line-height:1.8;font-size:15px}.auth-bullets{display:flex;gap:22px;flex-wrap:wrap;color:#cbd4e8;font-size:11px}.auth-bullets span{display:flex;align-items:center;gap:7px}.check{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;background:#3bd5a025;color:#62e6b6;font-weight:900}.auth-side{display:grid;place-items:center;padding:34px 26px;background:#0d1525}.auth-card{width:min(100%,410px);padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#141e31,#101827);box-shadow:var(--shadow)}.auth-card h2{font-size:25px;letter-spacing:-.8px;margin:0 0 7px}.auth-lead{color:var(--muted);font-size:12px;line-height:1.65;margin:0 0 22px}.auth-divider{display:flex;align-items:center;gap:12px;color:#73819a;font-size:10px;margin:19px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px 13px;margin:9px 0;border:1px solid #2b3a53;border-radius:10px;background:#111d30;color:var(--text);font-size:12px;font-weight:750}.social-btn:hover:not(:disabled){background:#192842;border-color:#55617d}.social-btn svg{width:18px;height:18px}.auth-message{min-height:18px;margin:13px 0 0;font-size:11px;line-height:1.5;color:#9eacc2}.auth-message.error{color:#ff8798}.auth-message.success{color:#5ce0ae}.auth-legal{font-size:9px;color:#718098;line-height:1.6;text-align:center;margin:16px 0 0}
+    /* Application */
+    .app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:25px 16px;background:#0d1626;border-right:1px solid var(--line)}.sidebar .brand{padding:0 8px;margin-bottom:40px}.nav-label{padding:0 12px;color:#6f7d95;font-size:9px;font-weight:850;letter-spacing:1.6px;margin:0 0 10px}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:10px;background:transparent;color:#93a0b6;text-align:left;font-size:12px;font-weight:700}.nav button:hover,.nav button.active{background:#1c3539;color:#9ce8df}.nav-ico{width:19px;text-align:center;font-size:16px}.side-foot{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:13px;background:#111c2e}.side-foot strong{font-size:11px}.side-foot p{font-size:10px;color:var(--muted);line-height:1.55;margin:7px 0 0}.main{padding:27px clamp(18px,3vw,42px) 38px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}.topbar h1{font-size:25px;letter-spacing:-.9px;margin:4px 0 0}.top-right{display:flex;align-items:center;gap:10px}.user-pill{display:flex;align-items:center;gap:9px;max-width:270px;padding:7px 11px;border:1px solid var(--line);border-radius:12px;background:#111a2b}.avatar{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#1d514c;color:#c4beff;font-weight:850}.user-email{max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bdc8da;font-size:10px}.btn{border:1px solid var(--line);border-radius:10px;background:#141f32;color:var(--text);padding:10px 13px;font-size:11px;font-weight:800}.btn:hover{border-color:#65719a}.btn-primary{border:0;background:linear-gradient(100deg,var(--purple),var(--purple2));color:white}.btn-danger{color:#ff9aa8;border-color:#633b4c;background:#291927}.page{display:none}.page.active{display:block}.page-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:19px}.page-intro h2{font-size:17px;margin:0 0 5px;letter-spacing:-.4px}.page-intro p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.grid-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 16px}.stat{padding:17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#141f33,#101a2b);min-width:0}.stat-label{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}.stat-icon{width:28px;height:28px;border-radius:9px;background:#203338;color:var(--purple);display:grid;place-items:center;font-size:14px}.stat-value{font-size:22px;font-weight:850;letter-spacing:-.7px;margin:14px 0 5px}.stat-help{font-size:10px;color:#71809a}.grid-two{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-bottom:15px}.panel{min-width:0;padding:19px;border:1px solid var(--line);border-radius:15px;background:#111b2d}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel-head h3{font-size:12px;margin:0}.panel-head small{color:var(--muted);font-size:10px}.empty-state{display:grid;place-items:center;text-align:center;min-height:175px;padding:20px;color:var(--muted)}.empty-icon{width:43px;height:43px;border:1px solid #34425c;border-radius:14px;display:grid;place-items:center;color:#75d8cc;background:#222846;font-size:19px;margin-bottom:12px}.empty-state strong{font-size:12px;color:#d4def0;margin-bottom:5px}.empty-state p{max-width:360px;font-size:10px;line-height:1.6;margin:0}.market-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.search,.select{min-width:190px;flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#101a2a;color:var(--text);font-size:11px}.select{flex:0 0 190px}.company-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.company-card{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#111c2e;min-width:0}.company-mark{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#203338;color:var(--purple);font-weight:850;font-size:11px}.company-meta{flex:1;min-width:0}.company-meta strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.company-meta small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.quote-state{font-size:9px;color:#e8bd78;white-space:nowrap}.watch-btn{border:1px solid #35415b;border-radius:8px;padding:7px 8px;background:#1a2740;color:#bbc4d7;font-size:10px;font-weight:750}.watch-btn.on{color:var(--text);border-color:var(--purple);background:#1d4140}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:10px}th{color:#8290a8;text-transform:uppercase;letter-spacing:.8px;font-size:9px}tbody tr:last-child td{border:0}.tag{display:inline-block;padding:5px 7px;border-radius:6px;background:#252b49;color:#bdb5ff;font-size:9px;font-weight:750}.notice{margin-top:14px;padding:12px 14px;border:1px solid #51452c;border-radius:10px;background:#241f18;color:#cdbb98;font-size:10px;line-height:1.6}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0}.setting-row strong{font-size:11px;display:block}.setting-row small{font-size:9px;color:var(--muted);display:block;margin-top:4px}.mobile-menu{display:none}.toast{position:fixed;right:20px;bottom:20px;z-index:20;max-width:min(90vw,360px);padding:12px 15px;border:1px solid #465271;border-radius:10px;background:#17233a;color:#ecf2ff;box-shadow:var(--shadow);font-size:11px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}
+    .transaction-form{display:grid;gap:12px}.form-feedback{min-height:0;margin:0;font-size:11px;line-height:1.5;color:#ff9aa8}.form-feedback:empty{display:none}.form-feedback.success{color:#5ce0ae}.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.form-grid label{display:grid;gap:6px;color:#aab6cb;font-size:10px;font-weight:750}.form-grid input,.form-grid select,.price-edit{width:100%;min-width:90px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#0e192a;color:var(--text);font:inherit;font-size:11px}.form-hint{font-size:10px;margin:0;line-height:1.5}.price-edit{width:115px;padding:7px}.tx-delete{padding:6px 8px;font-size:9px}@media(max-width:900px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.form-grid{grid-template-columns:1fr}}
+    .market-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}.market-index{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#171f39,#111b2d);min-width:0}.market-index .index-label{font-size:10px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;font-weight:800}.market-index strong{display:block;font-size:23px;letter-spacing:-.6px;margin-top:5px}.market-index .index-move{font-size:12px;font-weight:800;margin-top:4px}.market-index .index-meta{font-size:9px;color:var(--muted);text-align:right;line-height:1.6}.home-index-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 15px}.home-index-item{min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0f192a}.home-index-item strong{display:block;font-size:21px;margin:6px 0;letter-spacing:-.5px}.home-index-item .index-move{font-size:10px;font-weight:800;line-height:1.5}.home-index-item .index-time{font-size:9px;color:var(--muted);margin-top:7px}.market-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.company-card{align-items:flex-start;min-height:112px}.company-quote{min-width:118px;text-align:right;margin-left:auto}.company-quote strong{display:block;font-size:13px;letter-spacing:-.3px}.company-quote small{display:block;margin-top:5px;font-size:9px;color:var(--muted)}.day-move{font-size:10px;font-weight:800;margin-top:4px}.quote-loading{color:#e8bd78}.quote-up{color:var(--green)}.quote-down{color:var(--red)}.quote-unavailable{color:#e8bd78}.market-number{font-variant-numeric:tabular-nums;will-change:contents}.market-number.quote-up,.market-index strong.quote-up{color:var(--green)}.market-number.quote-down,.market-index strong.quote-down{color:var(--red)}.market-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:9px;margin:10px 2px 0}.btn:disabled{opacity:.5;cursor:wait}
+    .trade-btn:hover{background:#2d8063}.holding-empty{padding:22px;text-align:center;color:var(--muted);font-size:11px}.pnl-positive{color:var(--green)!important}.pnl-negative{color:var(--red)!important}.company-card{flex-wrap:wrap}.company-quote{min-width:110px}
+    .mover-switches{display:flex;gap:8px;flex-wrap:wrap}.mover-switch{background:#101a2a;color:#9eabc1}.mover-switch.active{background:#1d4140;border-color:var(--purple);color:var(--text)}.mover-change{font-weight:850}.mover-stock{font-weight:800}.mover-rank{color:var(--muted);font-variant-numeric:tabular-nums}
+    @media(max-width:1000px){.grid-four{grid-template-columns:repeat(2,1fr)}.grid-two{grid-template-columns:1fr}}
+    @media(max-width:760px){.auth-screen{grid-template-columns:1fr}.auth-showcase{display:none}.auth-side{min-height:100vh;padding:20px}.auth-card{padding:23px}.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;left:0;top:0;bottom:0;height:100vh;width:250px;transform:translateX(-105%);transition:transform .2s;box-shadow:10px 0 40px #0007}.sidebar.open{transform:translateX(0)}.main{padding:19px 14px 28px}.mobile-menu{display:inline-block}.topbar h1{font-size:21px}.user-pill{max-width:165px}.user-email{max-width:95px}.company-list{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}.page-intro{align-items:flex-start;flex-direction:column}.market-index-grid{grid-template-columns:1fr}.home-index-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:390px){.grid-four{gap:8px}.stat{padding:12px}.stat-value{font-size:18px}.user-pill{display:none}}
+
+    .index-list{min-width:0}.feed-summary{display:flex;align-items:center;gap:9px;font-size:11px;color:#d9e9e7}.feed-dot{width:9px;height:9px;border-radius:50%;background:#d9a441;box-shadow:0 0 0 4px #d9a44120}.market-feed-panel{background:linear-gradient(120deg,#142329,#111b20)}.preference-control{min-width:145px;max-width:190px}.setting-row input[type=checkbox]{flex:0 0 auto}html[data-density=compact] .company-card{min-height:88px;padding:9px}html[data-density=compact] th,html[data-density=compact] td{padding:9px 11px}html[data-accent=blue]{--purple:#58a9dc;--purple2:#277aa9}html[data-accent=green]{--purple:#48c58d;--purple2:#23865d}html[data-reduce-motion=true] *,html[data-reduce-motion=true] *:before,html[data-reduce-motion=true] *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  
+    
+    /* ===== FINSIM INDIA: PREMIUM TERMINAL SKIN ===== */
+    :root{
+      --bg:#071116;--panel:#0f2028;--panel2:#132b34;
+      --line:rgba(139,190,190,.16);--text:#ecf8f5;--muted:#91aaa9;
+      --purple:#55e6bd;--purple2:#0ea98f;--green:#4fe0a2;--red:#ff7189;
+      --shadow:0 22px 65px rgba(0,0,0,.34);
+    }
+    html,body{
+      background:
+        radial-gradient(850px 500px at 10% -8%,rgba(24,199,164,.17),transparent 66%),
+        radial-gradient(700px 450px at 100% 6%,rgba(61,167,190,.13),transparent 64%),
+        linear-gradient(145deg,#061016 0%,#091922 48%,#071116 100%)!important;
+      color:var(--text);
+    }
+    body:before{
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;
+      background-image:linear-gradient(rgba(125,195,190,.045) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(125,195,190,.045) 1px,transparent 1px);
+      background-size:46px 46px;
+      mask-image:linear-gradient(to bottom,black,transparent 88%);
+    }
+    button:focus-visible,input:focus-visible,select:focus-visible{
+      outline:2px solid #55e6bd!important;outline-offset:3px;
+      box-shadow:0 0 0 4px rgba(85,230,189,.10);
+    }
+    .brand-mark{
+      color:#04261f!important;background:linear-gradient(140deg,#75f5cf,#16bda5)!important;
+      box-shadow:0 8px 28px rgba(36,218,177,.28)!important;
+      border:1px solid rgba(197,255,240,.35);
+    }
+    .brand{letter-spacing:-.65px}.brand small{color:#8daaa9}
+    .auth-screen{background:#071116!important}
+    .auth-showcase{
+      background:
+        radial-gradient(ellipse at 78% 20%,rgba(73,235,191,.28),transparent 31%),
+        radial-gradient(ellipse at 15% 85%,rgba(22,169,151,.21),transparent 35%),
+        linear-gradient(145deg,#0a1a20 0%,#103a3a 55%,#09252c 100%)!important;
+    }
+    .auth-showcase:before{
+      content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+      background:repeating-linear-gradient(135deg,transparent 0 38px,rgba(255,255,255,.055) 39px,transparent 40px);
+    }
+    .auth-showcase:after{
+      border-color:rgba(132,255,222,.16)!important;
+      box-shadow:0 0 0 65px rgba(132,255,222,.045),0 0 0 130px rgba(132,255,222,.025)!important;
+    }
+    .auth-copy h1{letter-spacing:-3.2px!important}.auth-copy p{color:#c0d9d5!important}
+    .auth-side{background:linear-gradient(155deg,#09151d,#0a1b25)!important}
+    .auth-card{
+      border:1px solid rgba(113,212,193,.2)!important;border-radius:25px!important;
+      background:linear-gradient(150deg,rgba(19,41,49,.97),rgba(10,25,34,.97))!important;
+      box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.04)!important;
+    }
+    .social-btn{
+      border-color:rgba(143,197,190,.19)!important;background:rgba(9,25,33,.72)!important;
+      border-radius:12px!important;transition:transform .18s,border-color .18s,background .18s!important;
+    }
+    .social-btn:hover:not(:disabled){
+      transform:translateY(-2px);border-color:rgba(85,230,189,.55)!important;background:#12313a!important;
+    }
+    .sidebar{
+      background:linear-gradient(180deg,#0a1820 0%,#09151c 100%)!important;
+      border-right:1px solid rgba(125,190,184,.16)!important;box-shadow:8px 0 38px rgba(0,0,0,.16);
+    }
+    .sidebar .brand{margin-bottom:43px}
+    .nav button{
+      border:1px solid transparent!important;border-radius:12px!important;
+      transition:background .18s,border-color .18s,color .18s,transform .18s!important;
+    }
+    .nav button:hover{
+      background:rgba(85,230,189,.075)!important;color:#d8fff2!important;transform:translateX(2px);
+    }
+    .nav button.active{
+      color:#cffff0!important;
+      background:linear-gradient(100deg,rgba(39,190,156,.19),rgba(39,190,156,.055))!important;
+      border-color:rgba(85,230,189,.18)!important;
+      box-shadow:inset 3px 0 #55e6bd,0 8px 25px rgba(0,0,0,.12);
+    }
+    .nav-ico{color:#75e7cb}
+    .side-foot{
+      background:linear-gradient(145deg,#112b31,#0d2029)!important;
+      border-color:rgba(85,230,189,.17)!important;border-radius:15px!important;
+    }
+    .main{background:radial-gradient(ellipse at 55% -20%,rgba(45,185,162,.075),transparent 45%)}
+    .topbar{padding-bottom:17px;border-bottom:1px solid rgba(139,190,190,.12)}
+    .topbar h1{letter-spacing:-1.1px!important}
+    .user-pill{
+      background:rgba(15,34,42,.88)!important;border-color:rgba(139,190,190,.19)!important;border-radius:13px!important;
+    }
+    .avatar{background:linear-gradient(140deg,#1b7668,#16463f)!important;color:#c8fff0!important}
+    .btn{
+      border-color:rgba(139,190,190,.2)!important;border-radius:11px!important;
+      background:linear-gradient(145deg,#142832,#10212a)!important;
+      transition:transform .18s,border-color .18s,filter .18s!important;
+    }
+    .btn:hover{transform:translateY(-2px);border-color:rgba(85,230,189,.48)!important;filter:brightness(1.08)}
+    .btn-primary{
+      color:#03251e!important;border:0!important;background:linear-gradient(110deg,#74f3cc,#19bfa5)!important;
+      box-shadow:0 8px 24px rgba(28,196,160,.2)!important;
+    }
+    .btn-danger{color:#ffadba!important;background:linear-gradient(145deg,#331e29,#281823)!important}
+    .stat,.panel{
+      border:1px solid rgba(139,190,190,.15)!important;border-radius:17px!important;
+      background:linear-gradient(145deg,rgba(17,38,47,.96),rgba(10,25,34,.97))!important;
+      box-shadow:0 16px 46px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.025)!important;
+      transition:transform .2s,border-color .2s,box-shadow .2s!important;
+    }
+    .stat:hover,.panel:hover{
+      border-color:rgba(85,230,189,.28)!important;
+      box-shadow:0 20px 55px rgba(0,0,0,.25),0 0 28px rgba(35,190,158,.045)!important;
+    }
+    .stat{position:relative;overflow:hidden}
+    .stat:before{
+      content:"";position:absolute;right:-42px;top:-52px;width:125px;height:125px;border-radius:50%;
+      background:radial-gradient(circle,rgba(85,230,189,.105),transparent 70%);pointer-events:none;
+    }
+    .stat-icon{
+      background:rgba(48,196,161,.12)!important;color:#75f0d0!important;border:1px solid rgba(85,230,189,.12);
+    }
+    .stat-value{font-variant-numeric:tabular-nums;letter-spacing:-1px}
+    .search,.select,.form-grid input,.form-grid select,.price-edit{
+      background:rgba(6,19,27,.86)!important;border-color:rgba(139,190,190,.18)!important;
+      border-radius:11px!important;color:#edf8f5!important;
+    }
+    .search:focus,.select:focus,.form-grid input:focus,.form-grid select:focus{
+      border-color:rgba(85,230,189,.6)!important;box-shadow:0 0 0 3px rgba(85,230,189,.09)!important;
+    }
+    .company-card{
+      border-color:rgba(139,190,190,.14)!important;border-radius:14px!important;
+      background:linear-gradient(145deg,rgba(17,39,48,.92),rgba(12,29,38,.95))!important;
+      transition:transform .18s,border-color .18s,background .18s!important;
+    }
+    .company-card:hover{
+      transform:translateY(-2px);border-color:rgba(85,230,189,.36)!important;
+      background:linear-gradient(145deg,#163740,#102832)!important;
+    }
+    .company-mark{
+      background:linear-gradient(145deg,rgba(60,204,168,.2),rgba(27,115,106,.12))!important;
+      border:1px solid rgba(85,230,189,.12);color:#8df4d6!important;
+    }
+    .watch-btn{
+      border-color:rgba(139,190,190,.2)!important;background:rgba(8,23,31,.72)!important;border-radius:9px!important;
+    }
+    .watch-btn.on{
+      color:#cffff0!important;border-color:rgba(85,230,189,.45)!important;background:rgba(33,152,126,.2)!important;
+    }
+    .table-wrap{
+      border-color:rgba(139,190,190,.15)!important;border-radius:13px!important;background:rgba(6,18,26,.35);
+    }
+    th{background:rgba(7,22,29,.72);color:#82a6a3!important;letter-spacing:1px!important}
+    td{border-color:rgba(139,190,190,.09)!important}
+    tbody tr{transition:background .15s}tbody tr:hover{background:rgba(69,188,158,.045)}
+    .tag{
+      background:rgba(45,176,148,.14)!important;border:1px solid rgba(85,230,189,.16);
+      color:#9cf2d9!important;border-radius:7px!important;
+    }
+    .notice{
+      background:linear-gradient(120deg,rgba(65,52,27,.42),rgba(37,31,24,.55))!important;
+      border-color:rgba(226,187,112,.25)!important;border-radius:12px!important;
+    }
+    .empty-state{
+      border-radius:13px;background:radial-gradient(ellipse at center,rgba(64,201,165,.055),transparent 70%);
+    }
+    .empty-icon{
+      color:#7ef0d1!important;border-color:rgba(85,230,189,.2)!important;
+      background:rgba(33,139,117,.14)!important;
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+    }
+    /* ===== END PREMIUM TERMINAL SKIN ===== */
+  
+  
+    .quote-detail-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(3,10,20,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+    .quote-detail-backdrop.open{display:flex}
+    .quote-detail{width:min(880px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--panel,#101b2b);border:1px solid rgba(130,160,190,.24);border-radius:22px;box-shadow:0 28px 90px rgba(0,0,0,.48);padding:24px}
+    .quote-detail-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+    .quote-detail-company{display:flex;gap:12px;align-items:center;min-width:0}
+    .quote-detail-company h2{margin:0;font-size:clamp(20px,4vw,30px);letter-spacing:-.04em}
+    .quote-detail-company p{margin:5px 0 0;color:var(--muted,#9eacc0);font-size:12px}
+    .quote-detail-close{border:1px solid rgba(140,160,190,.28);background:transparent;color:inherit;border-radius:12px;width:38px;height:38px;font-size:22px;cursor:pointer}
+    .quote-detail-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px;margin:25px 0 8px}
+    .quote-detail-price strong{font-size:clamp(30px,6vw,46px);letter-spacing:-.05em}
+    .quote-detail-price span{font-weight:700}
+    .quote-detail-sub{font-size:12px;color:var(--muted,#9eacc0);margin-bottom:18px}
+    .quote-detail-range{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 12px}
+    .quote-detail-range button{border:1px solid rgba(140,160,190,.24);background:transparent;color:inherit;border-radius:9px;padding:7px 13px;font-size:12px}
+    .quote-detail-range button.active{background:rgba(55,190,170,.15);border-color:#39bba9;color:#5edbc7}
+    .quote-detail-chart{height:245px;border-radius:14px;background:linear-gradient(180deg,rgba(50,180,150,.07),transparent);overflow:hidden}
+    .quote-detail-chart svg{width:100%;height:100%;display:block}
+    .quote-detail-empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted,#9eacc0);font-size:13px;padding:25px}
+    .quote-detail-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+    .quote-detail-stat{background:rgba(130,160,190,.07);border:1px solid rgba(130,160,190,.13);border-radius:12px;padding:13px}
+    .quote-detail-stat small{display:block;color:var(--muted,#9eacc0);font-size:10px;margin-bottom:7px}
+    .quote-detail-stat strong{font-size:14px;overflow-wrap:anywhere}
+    .company-card{cursor:pointer}
+    .company-card .watch-btn{position:relative;z-index:2}
+    @media(max-width:620px){.quote-detail{padding:17px;border-radius:17px}.quote-detail-chart{height:190px}.quote-detail-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  </style>
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-showcase">
+      <div class="brand"><div class="brand-mark">F</div><div>FinSim India<small>MARKETS & PORTFOLIO TRACKER</small></div></div>
+      <div class="auth-copy">
+        <span class="eyebrow">Learn the market. Practice with confidence.</span>
+        <h1>Track smarter.<br><span style="color:#75d8cc">Know your returns.</span></h1>
+        <p>Follow Indian listed companies and keep a clear record of your completed investments, exchange details and portfolio performance.</p>
+      </div>
+      <div class="auth-bullets"><span><i class="check">✓</i> NSE & BSE records</span><span><i class="check">✓</i> Profit & loss tracking</span><span><i class="check">✓</i> Personal workspace</span></div>
+    </div>
+    <div class="auth-side">
+      <div class="auth-card">
+        <div class="eyebrow" style="margin-bottom:10px">WELCOME TO FINSIM INDIA</div>
+        <h2 id="authTitle">Continue with Google or GitHub</h2>
+        <p class="auth-lead" id="authLead">Use your Google or GitHub account to access your market dashboard and personal investment records.</p>
+        <div class="auth-divider">CONTINUE WITH</div>
+        <button class="social-btn" type="button" id="googleBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" transform="translate(3 4) scale(.88)"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.43 38.06 46.98 31.88 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.2a24 24 0 0 0 0 21.58l7.98-6.2z" transform="translate(2 1) scale(.92)"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.9 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.2C6.51 43.62 14.62 48 24 48z" transform="translate(3 0) scale(.88)"/></svg>Continue with Google</button>
+        <button class="social-btn" type="button" id="githubBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.04c-3.1.68-3.75-1.32-3.75-1.32-.5-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.13 3.2 1.51.1-.73.4-1.23.72-1.51-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.35.76 1.03.76 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>Continue with GitHub</button>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite">Connecting to Firebase Authentication…</p>
+        <button class="text-btn hidden" id="retrySdkBtn" type="button" style="margin-top:8px">Retry Firebase connection</button>
+        <p class="auth-legal">FinSim India records investments you have already completed through your broker. It does not place, route or execute exchange orders.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="app hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">F</div><div>FinSim India<small>INVESTING WORKSPACE</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-page="home"><span class="nav-ico">▦</span>Home</button>
+        <button data-page="markets"><span class="nav-ico">↗</span>Markets</button>
+        <button data-page="movers"><span class="nav-ico">↕</span>Top Gainers/Losers</button>
+        <button data-page="watchlist"><span class="nav-ico">☆</span>Watchlist</button>
+        <button data-page="portfolio"><span class="nav-ico">◫</span>Portfolio</button>
+        <button data-page="settings"><span class="nav-ico">⚙</span>Settings</button>
+      </nav>
+      <div class="side-foot"><strong>Personal investment tracker</strong><p>Record completed broker transactions, track NSE/BSE holdings and calculate returns. FinSim does not execute trades.</p></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:11px"><button class="btn mobile-menu" id="menuBtn" type="button">☰</button><div><div class="eyebrow">Your investing workspace</div><h1 id="pageTitle">Home</h1></div></div>
+        <div class="top-right"><div class="user-pill"><div class="avatar" id="userAvatar">F</div><div class="user-email" id="userEmail"></div></div><button class="btn" id="signOutBtn" type="button">Sign out</button></div>
+      </header>
+      <section class="page active" id="page-home">
+        <div class="page-intro"><div><h2>Welcome to FinSim India</h2><p>Your virtual workspace is ready. Explore Indian companies and save the ones you want to follow.</p></div><span class="tag">PERSONAL WORKSPACE</span></div>
+        <div class="grid-four">
+          <div class="stat"><div class="stat-label">Total invested <span class="stat-icon">₹</span></div><div class="stat-value" id="investedValue">₹0</div><div class="stat-help">Cost of open holdings</div></div>
+          <div class="stat"><div class="stat-label">Current value <span class="stat-icon">◈</span></div><div class="stat-value" id="accountValue">₹0</div><div class="stat-help">Imported historical close or manual fallback</div></div>
+          <div class="stat"><div class="stat-label">Unrealized P/L <span class="stat-icon">↗</span></div><div class="stat-value" id="pnlValue">₹0</div><div class="stat-help">Open holdings only</div></div>
+          <div class="stat"><div class="stat-label">Realized P/L <span class="stat-icon">✓</span></div><div class="stat-value" id="realizedHomeValue">₹0</div><div class="stat-help">Sales plus dividends, less charges</div></div>
+        </div>
+        <div class="grid-two">
+          <div class="panel"><div class="panel-head"><h3>Portfolio performance</h3><small>No history yet</small></div><div class="empty-state"><div><div class="empty-icon">⌁</div><strong>Performance will appear here</strong><p>Market quotes and company watchlists help you follow the market. Trading is not available in this version.</p></div></div></div>
+          <div class="panel"><div class="panel-head"><h3>Market overview</h3><small>NSE + BSE</small></div><div class="home-index-grid"><div class="home-index-item"><div class="muted" style="font-size:10px;font-weight:800">NIFTY 50 · NSE</div><strong id="homeNiftyValue">—</strong><div id="homeNiftyMove" class="index-move muted">Waiting for quote…</div><div id="homeNiftyTime" class="index-time">No index CSV imported</div></div><div class="home-index-item"><div class="muted" style="font-size:10px;font-weight:800">SENSEX · BSE</div><strong id="homeSensexValue">—</strong><div id="homeSensexMove" class="index-move muted">Waiting for quote…</div><div id="homeSensexTime" class="index-time">No index CSV imported</div></div></div><button class="btn" type="button" data-goto="markets">View Indian markets →</button></div>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Getting started</h3><small>YOUR NEXT STEPS</small></div><div class="setting-row"><div><strong>Explore listed companies</strong><small>Browse NSE and BSE share prices with official historical closing values and daily movements.</small></div><button class="btn btn-primary" data-goto="markets" type="button">Open markets</button></div><div class="setting-row"><div><strong>Load official exchange prices</strong><small>Import official historical exchange CSV data (minimum 30-day lag for public investor-education use).</small></div></div></div>
+      </section>
+      <section class="page" id="page-markets">
+        <div class="page-intro"><div><h2>Indian markets · NSE &amp; BSE cash equities</h2><p>Historical NSE/BSE cash-equity snapshot mode. Quotes are shown only after the authorised data workflow publishes a verifiable snapshot with a 31+ day delay. No simulated prices are used.</p></div><span class="tag">NSE + BSE INDICES</span></div>
+        <div class="market-index-grid"><div class="market-index"><div><div class="index-label">NIFTY 50 · NSE index</div><strong id="niftyValue">—</strong><div id="niftyMove" class="index-move muted">Import an index-history CSV</div></div><div class="index-meta"><div id="niftyTimestamp">No index CSV imported</div><div>INR · Index points</div></div></div><div class="market-index"><div><div class="index-label">SENSEX · BSE index</div><strong id="sensexValue">—</strong><div id="sensexMove" class="index-move muted">Import an index-history CSV</div></div><div class="index-meta"><div id="sensexTimestamp">No index CSV imported</div><div>INR · Index points</div></div></div></div>
+        <div class="panel" style="margin:0 0 14px">
+          <div class="panel-head"><h3>Additional NSE indices</h3><small>Official historical index report</small></div>
+          <div id="additionalIndexList" class="index-list"><div class="holding-empty">Additional index values appear when an eligible NSE index snapshot is loaded.</div></div>
+        </div>
+        <div class="panel market-feed-panel" style="margin:0 0 14px">
+          <div class="panel-head"><h3>Verified market data</h3><small id="marketSnapshotMeta">Waiting for an eligible data snapshot</small></div>
+          <div class="feed-summary"><span class="feed-dot"></span><strong id="marketSnapshotState">No authorised public quote snapshot loaded</strong></div>
+          <p class="muted" style="font-size:10px;line-height:1.65;margin:9px 0 0">No stale or placeholder index values are displayed. Quotes appear only when the authorised data workflow publishes a verifiable exchange snapshot. This public educational build uses historical data with a 31+ day delay; it is not a real-time trading terminal.</p>
+          <div class="market-footer"><span id="marketCoverageMeta">NSE + BSE cash-equity coverage will be shown when a validated snapshot is available.</span><span><a href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener" style="color:#83ddd1">NSE ↗</a> · <a href="https://www.bseindia.com/" target="_blank" rel="noopener" style="color:#83ddd1">BSE ↗</a></span></div>
+        </div>
+        <div class="market-bar">
+          <input class="search" id="marketSearch" placeholder="Search company, NSE symbol or BSE code…" aria-label="Search companies">
+          <select class="select" id="sectorFilter" aria-label="Filter by sector"><option value="all">All sectors</option><option value="Financial Services">Financial services</option><option value="Information Technology">Information technology</option><option value="Healthcare">Healthcare</option><option value="Automobile">Automobile</option><option value="Metals & Mining">Metals & mining</option><option value="Consumer">Consumer</option><option value="Power & Energy">Power & energy</option><option value="Other">Other sectors</option></select>
+          <select class="select" id="marketDataType" aria-label="Market data file type"><option value="equity">Equity bhavcopy</option><option value="index">Index history</option></select>
+          <select class="select" id="marketDataExchange" aria-label="Exchange"><option value="NSE">NSE</option><option value="BSE">BSE</option></select>
+          <button class="btn btn-primary" id="loadDelayedQuotesBtn" type="button">↻ Refresh delayed quotes</button>
+          <button class="btn" id="refreshQuotesBtn" type="button">⇧ Import CSV</button>
+          <input id="marketCsvFile" type="file" accept=".csv,text/csv" hidden>
+        </div>
+        <div class="notice" style="margin:0 0 14px">
+          <strong>Historical exchange snapshot mode — awaiting data-sharing authorisation.</strong> The public snapshot is intentionally delayed by at least 31 days. It is not a live, streaming or intraday quote feed. The provider/exchanges must approve public website display and this educational use case in writing. Historical CSV imports remain a separate 30-day-lag feature. No simulated or generated prices are shown.
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+            <a href="https://www.nseindia.com/market-data/live-equity-market" target="_blank" rel="noopener" style="color:#83ddd1">NSE live share prices ↗</a>
+            <a href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener" style="color:#83ddd1">NIFTY indices ↗</a>
+            <a href="https://www.bseindia.com/" target="_blank" rel="noopener" style="color:#83ddd1">BSE official website ↗</a>
+            <a href="https://marketdata.bseindia.com/" target="_blank" rel="noopener" style="color:#83ddd1">BSE market-data services ↗</a>
+          </div>
+          <br><a href="https://www.nseindia.com/all-reports" target="_blank" rel="noopener" style="color:#83ddd1">NSE historical reports</a> · <a href="https://www.bseindia.com/markets/MarketInfo/BhavCopy.aspx" target="_blank" rel="noopener" style="color:#83ddd1">BSE bhavcopy</a>
+          <span id="delayedFeedStatus" style="display:block;margin-top:7px;color:#aab6cb">Automatic delayed feed is awaiting data-sharing authorisation.</span>
+          <span id="marketCsvStatus" style="display:block;margin-top:5px;color:#aab6cb">No manual CSV imported yet.</span>
+        </div>
+        <div class="company-list" id="companyList"></div>
+        <div class="market-footer"><span id="quoteUpdatedAt">No official market data loaded yet.</span><span>Official historical closing prices · 31+ day lag</span></div>
+        <div class="notice">Daily gainers and losers are ranked using the selected price mode. Simulation mode uses clearly labelled fictional prices that move automatically for practice. Official mode uses genuine historical exchange closing prices only when an eligible 30+ day delayed dataset is available; automatic publishing remains disabled until the required exchange data-sharing rights are confirmed. Manual CSV import remains available.</div>
+      </section>
+      <section class="page" id="page-movers">
+        <div class="page-intro">
+          <div><h2>Top Gainers &amp; Losers</h2><p>See the biggest available verified daily movers across the selected exchange.</p></div>
+          <span class="tag">NSE + BSE · CASH EQUITIES</span>
+        </div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-head"><h3>Market movers</h3><small>Ranked by percentage change</small></div>
+          <div class="market-bar" style="align-items:center">
+            <div class="mover-switches" role="group" aria-label="Choose market movers">
+              <button class="btn mover-switch active" id="showGainersBtn" data-mover-direction="gainers" type="button" aria-pressed="true">↗ Top Gainers</button>
+              <button class="btn mover-switch" id="showLosersBtn" data-mover-direction="losers" type="button" aria-pressed="false">↘ Top Losers</button>
+            </div>
+            <select class="select" id="moversLimit" aria-label="Number of stocks to show">
+              <option value="5">Top 5 stocks</option>
+              <option value="10" selected>Top 10 stocks</option>
+              <option value="20">Top 20 stocks</option>
+            </select>
+            <button class="btn btn-primary" id="refreshMoversBtn" type="button">⇧ Import official CSV</button>
+          </div>
+          <div class="table-wrap" id="moversTable" aria-live="polite">
+            <div class="holding-empty">Loading available market quotes…</div>
+          </div>
+          <div class="market-footer"><span id="moversUpdatedAt">Waiting for market prices…</span><span>Sorted by selected mode's percentage change</span></div>
+        </div>
+        <div class="notice">This ranking covers the cash-equity securities available in the selected exchange snapshot. NSE and BSE listings are kept separate; unsupported instrument classes are not presented as covered.</div>
+      </section>
+      <section class="page" id="page-watchlist">
+        <div class="page-intro"><div><h2>Your watchlist</h2><p>Track companies you want to follow. Your watchlist is saved in this browser for this account.</p></div></div>
+        <div class="company-list" id="watchlistList"></div>
+      </section>
+      <section class="page" id="page-portfolio">
+        <div class="page-intro"><div><h2>Your portfolio</h2><p>Record completed investments from your broker. FinSim does not place exchange orders.</p></div></div>
+        <div class="grid-four">
+          <div class="stat"><div class="stat-label">Total invested <span class="stat-icon">₹</span></div><div class="stat-value" id="portfolioCost">₹0</div><div class="stat-help">Cost of open holdings</div></div>
+          <div class="stat"><div class="stat-label">Current value <span class="stat-icon">◈</span></div><div class="stat-value" id="portfolioMarket">₹0</div><div class="stat-help">Imported historical close or manual fallback</div></div>
+          <div class="stat"><div class="stat-label">Unrealized P/L <span class="stat-icon">↗</span></div><div class="stat-value" id="portfolioPnl">₹0</div><div class="stat-help" id="portfolioPnlPct">0.00% return</div></div>
+          <div class="stat"><div class="stat-label">Realized P/L <span class="stat-icon">✓</span></div><div class="stat-value" id="portfolioRealized">₹0</div><div class="stat-help">Includes recorded dividends</div></div>
+        </div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-head"><h3>Record a completed transaction</h3><small>Actual investments only</small></div>
+          <form id="portfolioTransactionForm" class="transaction-form" novalidate>
+            <div class="form-grid">
+              <label>Transaction type<select id="txType" required><option value="BUY">Purchase</option><option value="SELL">Sale</option><option value="DIVIDEND">Dividend</option></select></label>
+              <label>Exchange<select id="txExchange" required><option value="NSE">NSE</option><option value="BSE">BSE</option></select></label>
+              <label>Company symbol<input id="txSymbol" required maxlength="24" placeholder="e.g. RELIANCE" autocomplete="off"></label>
+              <label>Transaction date<input id="txDate" type="date" required></label>
+              <label>Quantity<input id="txQuantity" type="number" min="0.0001" step="0.0001" required placeholder="e.g. 10"></label>
+              <label>Price per share / dividend amount (₹)<input id="txPrice" type="number" min="0.01" step="0.01" required placeholder="e.g. 1250"></label>
+              <label>Charges (₹)<input id="txCharges" type="number" min="0" step="0.01" value="0"></label>
+            </div>
+            <p class="muted form-hint" id="txFormHint">Enter the completed purchase as shown in your broker contract note. Exchange is required.</p>
+            <p class="form-feedback" id="transactionFeedback" role="status" aria-live="polite"></p>
+            <button class="btn btn-primary" id="saveTransactionBtn" type="submit">Save transaction</button>
+          </form>
+        </div>
+        <div class="panel" style="margin-bottom:14px"><div class="panel-head"><h3>My holdings</h3><small id="holdingCount">0 positions</small></div><div id="portfolioHoldings" class="table-wrap"><div class="holding-empty">No holdings recorded yet. Add your first completed purchase above.</div></div></div>
+        <div class="panel"><div class="panel-head"><h3>Transaction history</h3><small id="transactionCount">0 records</small></div><div id="portfolioTransactions" class="table-wrap"><div class="holding-empty">Your completed purchases, sales and dividends will appear here.</div></div></div>
+
+      </section>
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><h2>Account settings</h2><p>Manage your signed-in account and app status.</p></div></div>
+        <div class="settings-grid">
+          <div class="panel"><div class="panel-head"><h3>Account</h3><span class="tag">FIREBASE AUTH</span></div><div class="setting-row"><div><strong>Signed-in email</strong><small id="settingsEmail">—</small></div></div><div class="setting-row"><div><strong>Account ID</strong><small id="settingsUid">—</small></div></div><div class="setting-row"><div><strong>Authentication</strong><small id="settingsProvider">—</small></div></div><div class="setting-row"><div><strong>Sign out</strong><small>End your current session on this browser.</small></div><button class="btn btn-danger" id="settingsSignOut" type="button">Sign out</button></div></div>
+          <div class="panel"><div class="panel-head"><h3>Market data status</h3><span class="tag">DATA POLICY</span></div><div class="setting-row"><div><strong>Public historical quote feed</strong><small id="settingsFeedStatus">Checking the repository snapshot status…</small></div><span class="tag">30+ DAY HISTORICAL</span></div><div class="setting-row"><div><strong>Exchange coverage</strong><small>NSE and BSE cash equities included only when present in the validated snapshot. Derivatives, bonds and ETFs are not assumed to be included.</small></div><span class="tag">CASH EQUITY</span></div><div class="setting-row"><div><strong>Real-time streaming</strong><small id="settingsLiveStatus">Not connected. This GitHub Pages build has no licensed live-data provider or secure streaming backend configured.</small></div><span class="tag">NOT LIVE</span></div><div class="setting-row"><div><strong>Check historical snapshot</strong><small>Fetch the latest eligible 30+ day delayed snapshot published in the repository.</small></div><button class="btn" id="settingsRefreshSnapshot" type="button">Check now</button></div><div class="setting-row"><div><strong>Data storage</strong><small>Watchlist, portfolio records and preferences are stored locally in this browser; cloud sync is not configured.</small></div><span class="tag">LOCAL</span></div></div>
+          <div class="panel"><div class="panel-head"><h3>Dashboard preferences</h3><span class="tag">SAVED ON THIS DEVICE</span></div>
+            <div class="setting-row"><div><strong>Default exchange</strong><small>Exchange selected when opening Markets.</small></div><select class="select preference-control" id="prefExchange"><option value="NSE">NSE</option><option value="BSE">BSE</option></select></div>
+            <div class="setting-row"><div><strong>Accent colour</strong><small>Choose a restrained dashboard highlight.</small></div><select class="select preference-control" id="prefAccent"><option value="teal">Teal</option><option value="blue">Ocean blue</option><option value="green">Emerald</option></select></div>
+            <div class="setting-row"><div><strong>Layout density</strong><small>Choose more room or more rows on screen.</small></div><select class="select preference-control" id="prefDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+            <div class="setting-row"><div><strong>Automatic snapshot refresh</strong><small>Checks the published historical quote file every 60 seconds while FinSim is open. Prices remain 31+ days delayed.</small></div><select class="select preference-control" id="prefRefresh"><option value="1">Every 60 seconds</option></select></div>
+            <div class="setting-row"><div><strong>Reduce motion</strong><small>Disable number animations and interface transitions where supported.</small></div><input id="prefMotion" type="checkbox" style="width:18px;height:18px;accent-color:#35b7a5"></div>
+            <div class="setting-row"><div><strong>Reset preferences</strong><small>Restore the default FinSim dashboard setup.</small></div><button class="btn" id="resetPreferences" type="button">Reset settings</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="quote-detail-backdrop" id="quoteDetailBackdrop" role="dialog" aria-modal="true" aria-labelledby="quoteDetailTitle">
+    <section class="quote-detail">
+      <div class="quote-detail-head">
+        <div class="quote-detail-company"><div class="company-mark" id="quoteDetailMark">—</div><div><h2 id="quoteDetailTitle">Company</h2><p id="quoteDetailSubtitle">NSE · Company quote</p></div></div>
+        <button class="quote-detail-close" id="quoteDetailClose" type="button" aria-label="Close quote details">×</button>
+      </div>
+      <div class="quote-detail-price"><strong id="quoteDetailPrice">—</strong><span id="quoteDetailMove" class="muted">No quote available</span></div>
+      <div class="quote-detail-sub" id="quoteDetailDate">Waiting for verified market data</div>
+      <div class="quote-detail-range"><button type="button" class="active" disabled>1W · 5 sessions</button></div>
+      <div class="quote-detail-chart" id="quoteDetailChart"><div class="quote-detail-empty">One-week chart appears when archived daily prices are available.</div></div>
+      <div class="quote-detail-stats">
+        <div class="quote-detail-stat"><small>Open</small><strong id="quoteDetailOpen">—</strong></div>
+        <div class="quote-detail-stat"><small>High</small><strong id="quoteDetailHigh">—</strong></div>
+        <div class="quote-detail-stat"><small>Low</small><strong id="quoteDetailLow">—</strong></div>
+        <div class="quote-detail-stat"><small>Previous close</small><strong id="quoteDetailPrev">—</strong></div>
+      </div>
+      <p class="muted" id="quoteDetailHistoryNote" style="font-size:11px;line-height:1.6;margin:16px 0 0">Historical prices are shown only when present in verified daily snapshots. Public data is delayed by at least 31 days.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    // Firebase Web App configuration copied from the FinSim India project settings.
+    const firebaseConfig = {
+      apiKey: 'AIzaSyAzht5Yup8Yx8Uye40DgY6zQowPuyZDh9I',
+      authDomain: 'finsim-india-d3498.firebaseapp.com',
+      projectId: 'finsim-india-d3498',
+      storageBucket: 'finsim-india-d3498.firebasestorage.app',
+      messagingSenderId: '1093858063345',
+      appId: '1:1093858063345:web:b2c1e15818cc16c574ca50'
+    };
+
+    // NIFTY 50 constituents verified against NSE's published index roster.
+    // The quote service is separate and may return delayed or unavailable prices. NIFTY 50 constituents are based on the NSE index roster updated 28-Oct-2026.
+    let companies = [
+      ['ADANIENT','Adani Enterprises Ltd.','Other'],
+      ['ADANIPORTS','Adani Ports and Special Economic Zone Ltd.','Other'],
+      ['APOLLOHOSP','Apollo Hospitals Enterprise Ltd.','Healthcare'],
+      ['ASIANPAINT','Asian Paints Ltd.','Consumer'],
+      ['AXISBANK','Axis Bank Ltd.','Financial Services'],
+      ['BAJAJ-AUTO','Bajaj Auto Ltd.','Automobile'],
+      ['BAJAJFINSV','Bajaj Finserv Ltd.','Financial Services'],
+      ['BAJFINANCE','Bajaj Finance Ltd.','Financial Services'],
+      ['BEL','Bharat Electronics Ltd.','Other'],
+      ['BHARTIARTL','Bharti Airtel Ltd.','Other'],
+      ['BSE','BSE Ltd.','Other'],
+      ['CIPLA','Cipla Ltd.','Healthcare'],
+      ['COALINDIA','Coal India Ltd.','Power & Energy'],
+      ['DRREDDY',"Dr. Reddy's Laboratories Ltd.",'Healthcare'],
+      ['EICHERMOT','Eicher Motors Ltd.','Automobile'],
+      ['ETERNAL','Eternal Ltd.','Consumer'],
+      ['GRASIM','Grasim Industries Ltd.','Other'],
+      ['HCLTECH','HCL Technologies Ltd.','Information Technology'],
+      ['HDFCBANK','HDFC Bank Ltd.','Financial Services'],
+      ['HDFCLIFE','HDFC Life Insurance Company Ltd.','Financial Services'],
+      ['HINDALCO','Hindalco Industries Ltd.','Metals & Mining'],
+      ['HINDUNILVR','Hindustan Unilever Ltd.','Consumer'],
+      ['ICICIBANK','ICICI Bank Ltd.','Financial Services'],
+      ['INDIGO','InterGlobe Aviation Ltd.','Other'],
+      ['INFY','Infosys Ltd.','Information Technology'],
+      ['ITC','ITC Ltd.','Consumer'],
+      ['JIOFIN','Jio Financial Services Ltd.','Financial Services'],
+      ['JSWSTEEL','JSW Steel Ltd.','Metals & Mining'],
+      ['KOTAKBANK','Kotak Mahindra Bank Ltd.','Financial Services'],
+      ['LT','Larsen & Toubro Ltd.','Other'],
+      ['M&M','Mahindra & Mahindra Ltd.','Automobile'],
+      ['MARUTI','Maruti Suzuki India Ltd.','Automobile'],
+      ['MAXHEALTH','Max Healthcare Institute Ltd.','Healthcare'],
+      ['NESTLEIND','Nestle India Ltd.','Consumer'],
+      ['NTPC','NTPC Ltd.','Power & Energy'],
+      ['ONGC','Oil & Natural Gas Corporation Ltd.','Power & Energy'],
+      ['POWERGRID','Power Grid Corporation of India Ltd.','Power & Energy'],
+      ['RELIANCE','Reliance Industries Ltd.','Power & Energy'],
+      ['SBILIFE','SBI Life Insurance Company Ltd.','Financial Services'],
+      ['SBIN','State Bank of India','Financial Services'],
+      ['SHRIRAMFIN','Shriram Finance Ltd.','Financial Services'],
+      ['SUNPHARMA','Sun Pharmaceutical Industries Ltd.','Healthcare'],
+      ['TATACONSUM','Tata Consumer Products Ltd.','Consumer'],
+      ['TATASTEEL','Tata Steel Ltd.','Metals & Mining'],
+      ['TCS','Tata Consultancy Services Ltd.','Information Technology'],
+      ['TECHM','Tech Mahindra Ltd.','Information Technology'],
+      ['TITAN','Titan Company Ltd.','Consumer'],
+      ['TMPV','Tata Motors Passenger Vehicles Ltd.','Automobile'],
+      ['TRENT','Trent Ltd.','Consumer'],
+      ['ULTRACEMCO','UltraTech Cement Ltd.','Other']
+    ].map(([symbol,name,sector]) => ({symbol,name,sector}));
+    function mergeExchangeDirectory(quotes){
+      if(!Array.isArray(quotes))return;
+      const known=new Set(companies.map(c=>c.symbol));
+      for(const q of quotes){
+        if(q.type!=='equity'||!q.symbol||!q.name)continue;
+        const symbol=String(q.symbol).trim().toUpperCase();
+        if(!/^[A-Z0-9&._-]{1,30}$/.test(symbol)||known.has(symbol))continue;
+        companies.push({symbol,name:String(q.name),sector:String(q.sector||'Other')});known.add(symbol);
+      }
+      companies.sort((a,b)=>a.name.localeCompare(b.name));
+    }
+
+    const $ = id => document.getElementById(id);
+    let auth = null;
+    let currentUser = null;
+    let accountData = {watchlist:[],transactions:[],prices:{},marketQuotes:{},marketDataMeta:{}};
+    let toastTimer;
+    const quoteCache = new Map();
+    const marketDisplayMode = 'official';
+    let selectedMarketExchange = 'NSE';
+    const preferencesKey='finsim_india_preferences_v1';
+    let preferences={density:'comfortable',accent:'teal',refreshHours:1,reducedMotion:false,defaultExchange:'NSE'};
+    try{preferences={...preferences,...JSON.parse(localStorage.getItem(preferencesKey)||'{}')};}catch(_){}
+    function savePreferences(){try{localStorage.setItem(preferencesKey,JSON.stringify(preferences));}catch(_){showToast('Could not save preferences in this browser.');}}
+    function applyPreferences(){document.documentElement.dataset.density=preferences.density;document.documentElement.dataset.accent=preferences.accent;document.documentElement.dataset.reduceMotion=String(!!preferences.reducedMotion);selectedMarketExchange=preferences.defaultExchange==='BSE'?'BSE':'NSE';}
+    applyPreferences();
+    let quoteFetchRunning = false;
+    let quoteLastUpdated = null;
+    let moversDirection = 'gainers';
+    // Holds a GitHub credential temporarily while the user signs in with the existing Google account.
+    let pendingGithubCredential = null;
+    let pendingGithubEmail = null;
+
+    function getDisplayQuote(exchange,symbol){
+      return quoteCache.get(marketQuoteKey(exchange,symbol))||null;
+    }
+    function getDisplayIndexQuote(symbol){
+      return quoteCache.get(indexQuoteKey(symbol))||null;
+    }
+    function setAuthMessage(message, type='') {
+      const el = $('authMessage'); el.textContent = message || ''; el.className = 'auth-message' + (type ? ' ' + type : '');
+    }
+    function readableAuthError(error) {
+      const map = {
+        'auth/unauthorized-domain':'This website domain is not authorized. Add the current hostname in Firebase Authentication → Settings → Authorized domains.',
+        'auth/operation-not-allowed':'This sign-in provider is not enabled in Firebase Authentication. Enable Google or GitHub in the Firebase console.',
+        'auth/popup-blocked':'Your browser blocked the sign-in popup. Allow popups and try again.',
+        'auth/popup-closed-by-user':'The sign-in window was closed before completion.',
+        'auth/cancelled-popup-request':'Another sign-in popup is already open. Close it and try again.',
+        'auth/account-exists-with-different-credential':'An account already exists with this email using another sign-in method. Sign in with that method first.',
+        'auth/network-request-failed':'Network error. Check your internet connection and try again.',
+        'auth/invalid-api-key':'Firebase API key was rejected. Check the Web App configuration.',
+        'auth/user-disabled':'This account has been disabled in Firebase Authentication.',
+        'auth/too-many-requests':'Too many attempts. Wait a few minutes before trying again.'
+      };
+      return map[error.code] || ((error.code ? error.code + ': ' : '') + (error.message || 'Something went wrong. Please try again.'));
+    }
+    function loadUserData(user) {
+      const key = `finsim_india_account_${user.uid}`;
+      try {
+        const raw = JSON.parse(localStorage.getItem(key) || '{}');
+        accountData = {
+          watchlist:Array.isArray(raw.watchlist) ? raw.watchlist.filter(s => companies.some(c => c.symbol === s)) : [],
+          // Legacy virtual trades/holdings are deliberately not imported as real investments.
+          transactions:Array.isArray(raw.realTransactions) ? raw.realTransactions : [],
+          prices:raw.realPrices && typeof raw.realPrices === 'object' ? raw.realPrices : {},
+          marketQuotes:raw.marketQuotes && typeof raw.marketQuotes === 'object' ? raw.marketQuotes : {},
+          marketDataMeta:raw.marketDataMeta && typeof raw.marketDataMeta === 'object' ? raw.marketDataMeta : {}
+        };
+        quoteCache.clear();
+        Object.entries(accountData.marketQuotes).forEach(([key,quote]) => {
+          if (quote && Number.isFinite(Number(quote.price)) && Number(quote.price) > 0) quoteCache.set(key,quote);
+        });
+        saveUserData();
+      } catch (_) { accountData = {watchlist:[],transactions:[],prices:{},marketQuotes:{},marketDataMeta:{}}; quoteCache.clear(); saveUserData(); }
+    }
+    function saveUserData() {
+      if (!currentUser) return;
+      try { accountData.marketQuotes = Object.fromEntries(quoteCache.entries()); localStorage.setItem(`finsim_india_account_${currentUser.uid}`, JSON.stringify({watchlist:accountData.watchlist,realTransactions:accountData.transactions,realPrices:accountData.prices,marketQuotes:accountData.marketQuotes,marketDataMeta:accountData.marketDataMeta})); }
+      catch (_) { showToast('Browser storage is unavailable.'); }
+    }
+    function showApp(user) {
+      currentUser = user;
+      loadUserData(user);
+      $('authScreen').classList.add('hidden');
+      $('appShell').classList.remove('hidden');
+      const email = user.email || user.displayName || 'FinSim India user';
+      $('userEmail').textContent = email;
+      $('userAvatar').textContent = (email[0] || 'F').toUpperCase();
+      $('settingsEmail').textContent = user.email || 'Not provided by provider';
+      $('settingsUid').textContent = user.uid;
+      $('settingsProvider').textContent = (user.providerData || []).map(p => p.providerId).join(', ') || 'Firebase';
+      navigate('home');
+      renderCompanies();
+      renderWatchlist();
+      renderPortfolio();
+      updateWalletDisplays();
+      refreshQuotes({silent:true});
+      loadDelayedMarketQuotes({silent:true});
+    }
+    function showAuth() {
+      currentUser = null;
+      $('appShell').classList.add('hidden');
+      $('authScreen').classList.remove('hidden');
+    }
+    function showToast(message) {
+      const t = $('toast'); t.textContent = message; t.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+    function navigate(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === `page-${page}`));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+      $('pageTitle').textContent = ({home:'Home',markets:'Markets',movers:'Top Gainers/Losers',watchlist:'Watchlist',portfolio:'Portfolio',activity:'Activity',settings:'Settings'})[page] || 'Home';
+      $('sidebar').classList.remove('open');
+      if (page === 'markets') { $('marketDataExchange').value=selectedMarketExchange; renderCompanies(); }
+      if (page === 'movers') renderTopMovers();
+      if (page === 'watchlist') renderWatchlist();
+      if (page === 'portfolio') renderPortfolio();
+    }
+    function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function formatINR(value) {
+      return new Intl.NumberFormat('en-IN', {style:'currency', currency:'INR', minimumFractionDigits:2, maximumFractionDigits:2}).format(value);
+    }
+    function formatIndex(value) {
+      return new Intl.NumberFormat('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}).format(value);
+    }
+    // Animate only between real quote values received from the quote provider.
+    // No random or simulated prices are generated.
+    const lastDisplayedMarketValues = new Map();
+    const marketNumberAnimations = new WeakMap();
+    function animateMarketNumber(element, target, formatter, key) {
+      if (!element) return;
+      if (!Number.isFinite(target)) {
+        element.textContent = '—';
+        element.classList.remove('quote-up','quote-down');
+        return;
+      }
+      const previous = lastDisplayedMarketValues.get(key);
+      if (marketNumberAnimations.has(element)) cancelAnimationFrame(marketNumberAnimations.get(element));
+      if (!Number.isFinite(previous)) {
+        element.textContent = formatter(target);
+        lastDisplayedMarketValues.set(key, target);
+        element.classList.remove('quote-up','quote-down');
+        return;
+      }
+      lastDisplayedMarketValues.set(key, target);
+      if (Math.abs(target - previous) < 0.000001) {
+        element.textContent = formatter(target);
+        element.classList.remove('quote-up','quote-down');
+        return;
+      }
+      const directionClass = target > previous ? 'quote-up' : 'quote-down';
+      element.classList.remove('quote-up','quote-down');
+      element.classList.add(directionClass);
+      const start = performance.now();
+      const duration = 1100;
+      const frame = now => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = formatter(previous + (target - previous) * eased);
+        if (progress < 1) {
+          marketNumberAnimations.set(element, requestAnimationFrame(frame));
+        } else {
+          element.textContent = formatter(target);
+          element.classList.remove('quote-up','quote-down');
+          marketNumberAnimations.delete(element);
+        }
+      };
+      marketNumberAnimations.set(element, requestAnimationFrame(frame));
+    }
+    function marketQuoteKey(exchange,symbol) { return exchange + ':' + String(symbol).toUpperCase(); }
+    function indexQuoteKey(indexSymbol) { return 'INDEX:' + indexSymbol; }
+    function moveMarkup(quote) {
+      if (!quote || !Number.isFinite(quote.change) || !Number.isFinite(quote.changePercent)) return '<span class="day-move quote-unavailable">Historical day move —</span>';
+      const positive = quote.change >= 0, klass = positive ? 'quote-up' : 'quote-down', sign = positive ? '+' : '−';
+      return quote.simulated
+        ? `<span class="day-move ${klass}">${sign}${formatINR(Math.abs(quote.change))} (${positive?'+':''}${quote.changePercent.toFixed(2)}%) · simulated</span>`
+        : `<span class="day-move ${klass}">${sign}${formatINR(Math.abs(quote.change))} (${positive?'+':''}${quote.changePercent.toFixed(2)}%) on ${escapeHtml(quote.date || 'imported date')}</span>`;
+    }
+    function companyCard(company) {
+      const watched = accountData.watchlist.includes(company.symbol);
+      const quote = getDisplayQuote(selectedMarketExchange,company.symbol);
+      const price = quote && Number.isFinite(quote.price) ? formatINR(quote.price) : '—';
+      const state = quote && quote.simulated
+        ? `<small class="quote-unavailable">SIMULATED · changing automatically</small>`
+        : quote
+          ? `<small>${escapeHtml(quote.exchange)} historical close · ${escapeHtml(quote.date || 'unknown')}</small>`
+          : `<small class="quote-unavailable">No official ${selectedMarketExchange} data loaded</small>`;
+      return `<article class="company-card" role="button" tabindex="0" aria-label="View ${escapeHtml(company.name)} quote details"><div class="company-mark">${escapeHtml(company.symbol.slice(0,2))}</div><div class="company-meta"><strong title="${escapeHtml(company.name)}">${escapeHtml(company.name)}</strong><small>${escapeHtml(company.symbol)} · ${escapeHtml(company.sector)}</small>${state}</div><div class="company-quote"><strong class="market-number" data-market-symbol="${escapeHtml(company.symbol)}">${price}</strong>${moveMarkup(quote)}</div><button class="watch-btn ${watched?'on':''}" type="button" data-watch="${escapeHtml(company.symbol)}" aria-label="${watched?'Remove from':'Add to'} watchlist">${watched?'★':'☆'}</button></article>`;
+    }
+    function renderCompanies() {
+      const q = ($('marketSearch')?.value || '').trim().toLowerCase();
+      const sector = $('sectorFilter')?.value || 'all';
+      const matches = companies.filter(c => (sector === 'all' || sector === c.sector) && `${c.name} ${c.symbol} ${c.sector}`.toLowerCase().includes(q));
+      $('companyList').innerHTML = matches.length ? matches.map(companyCard).join('') : '<div class="empty-state"><div><div class="empty-icon">⌕</div><strong>No companies found</strong><p>Try another company name, symbol or sector.</p></div></div>';
+      $('companyList').querySelectorAll('[data-market-symbol]').forEach(element => {
+        const symbol = element.dataset.marketSymbol;
+        const quote = getDisplayQuote(selectedMarketExchange,symbol);
+        animateMarketNumber(element, quote && !quote.error ? quote.price : NaN, formatINR, 'company:' + selectedMarketExchange + ':' + symbol);
+      });
+    }
+
+    const quoteDetailBackdrop=$('quoteDetailBackdrop');
+    const quoteDetailMoney=value=>value!==null&&value!==undefined&&Number.isFinite(Number(value))?formatINR(Number(value)):'—';
+    function drawQuoteDetailChart(points){
+      const target=$('quoteDetailChart');
+      const valid=points.filter(p=>Number.isFinite(Number(p.price))&&Number(p.price)>0);
+      if(valid.length<2){target.innerHTML='<div class="quote-detail-empty">Not enough archived daily closing prices yet. The chart will fill as authorised daily snapshots are published.</div>';return;}
+      const values=valid.map(p=>Number(p.price)),min=Math.min(...values),max=Math.max(...values),span=max-min||Math.max(max*.01,1);
+      const width=760,height=245,pad=24;
+      const coords=values.map((v,i)=>({x:pad+i*(width-pad*2)/(values.length-1),y:height-pad-(v-min)/span*(height-pad*2)}));
+      const line=coords.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+      const area=line+' L '+coords[coords.length-1].x+' '+(height-pad)+' L '+coords[0].x+' '+(height-pad)+' Z';
+      const first=values[0],last=values[values.length-1],up=last>=first,color=up?'#27b36a':'#e45b69';
+      const labels=valid.map((p,i)=>i===0||i===valid.length-1?'<text x="'+coords[i].x+'" y="'+(height-4)+'" fill="currentColor" font-size="11" text-anchor="'+(i===0?'start':'end')+'">'+escapeHtml(String(p.date||''))+'</text>':'').join('');
+      target.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="none" role="img" aria-label="One-week closing price chart"><defs><linearGradient id="quoteDetailFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".25"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#quoteDetailFill)"/><path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords[coords.length-1].x+'" cy="'+coords[coords.length-1].y+'" r="5" fill="'+color+'"/>'+labels+'</svg>';
+    }
+    async function openCompanyQuote(symbol){
+      const company=companies.find(c=>c.symbol===symbol);if(!company)return;
+      const quote=getDisplayQuote(selectedMarketExchange,symbol);
+      $('quoteDetailTitle').textContent=company.name;
+      $('quoteDetailSubtitle').textContent=selectedMarketExchange+' · '+company.symbol+' · '+company.sector;
+      $('quoteDetailMark').textContent=company.symbol.slice(0,2);
+      $('quoteDetailPrice').textContent=quote&&Number.isFinite(quote.price)?formatINR(quote.price):'—';
+      const hasMove=quote&&Number.isFinite(quote.change)&&Number.isFinite(quote.changePercent);
+      $('quoteDetailMove').textContent=hasMove?(quote.change>=0?'+':'−')+formatINR(Math.abs(quote.change))+' ('+(quote.change>=0?'+':'')+quote.changePercent.toFixed(2)+'%)':'No verified daily change';
+      $('quoteDetailMove').className=hasMove?(quote.change>=0?'quote-up':'quote-down'):'muted';
+      $('quoteDetailDate').textContent=quote?'Historical close · '+(quote.date||'date unavailable')+' · '+(quote.source||'verified snapshot'):'No authorised quote is currently loaded for this company.';
+      $('quoteDetailOpen').textContent=quoteDetailMoney(quote&&quote.open);
+      $('quoteDetailHigh').textContent=quoteDetailMoney(quote&&quote.high);
+      $('quoteDetailLow').textContent=quoteDetailMoney(quote&&quote.low);
+      $('quoteDetailPrev').textContent=quoteDetailMoney(quote&&quote.previousClose);
+      $('quoteDetailChart').innerHTML='<div class="quote-detail-empty">Loading archived daily prices…</div>';
+      quoteDetailBackdrop.classList.add('open');
+      quoteDetailBackdrop.dataset.symbol=symbol;
+      try{
+        const indexUrl=new URL('data/history/index.json',document.baseURI);indexUrl.searchParams.set('v',String(Date.now()));
+        const indexResponse=await fetch(indexUrl.toString(),{cache:'no-store'});
+        if(!indexResponse.ok)throw new Error('No archived daily history index has been published yet.');
+        const historyIndex=await indexResponse.json(),dates=(Array.isArray(historyIndex.dates)?historyIndex.dates:[]).slice(0,5).reverse();
+        const snapshots=await Promise.all(dates.map(async date=>{
+          const url=new URL('data/history/'+encodeURIComponent(date)+'.json',document.baseURI);url.searchParams.set('v',String(Date.now()));
+          const response=await fetch(url.toString(),{cache:'no-store'});if(!response.ok)return null;return response.json();
+        }));
+        const points=snapshots.filter(Boolean).map(snapshot=>{
+          const item=(snapshot.quotes||[]).find(q=>q.key===selectedMarketExchange+':'+symbol);
+          return item?{date:snapshot.dataDate||item.date,price:Number(item.price)}:null;
+        }).filter(Boolean);
+        drawQuoteDetailChart(points);
+        $('quoteDetailHistoryNote').textContent=points.length+' verified daily close(s) found for this company. The chart needs at least two archived sessions; snapshots are delayed by at least 31 days. Older history is not fabricated.';
+      }catch(error){
+        $('quoteDetailChart').innerHTML='<div class="quote-detail-empty">'+escapeHtml(error.message||'Historical chart data is not available yet.')+'</div>';
+        $('quoteDetailHistoryNote').textContent='One-week history archive is populated by the authorised daily snapshot workflow. Existing snapshots are not backfilled automatically.';
+      }
+    }
+    function closeCompanyQuote(){quoteDetailBackdrop.classList.remove('open');}
+    $('quoteDetailClose').addEventListener('click',closeCompanyQuote);
+    quoteDetailBackdrop.addEventListener('click',event=>{if(event.target===quoteDetailBackdrop)closeCompanyQuote();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCompanyQuote();});
+    $('companyList').addEventListener('click',event=>{
+      if(event.target.closest('[data-watch]'))return;
+      const card=event.target.closest('.company-card');if(!card)return;
+      const symbol=card.querySelector('[data-market-symbol]')?.dataset.marketSymbol;
+      if(symbol)openCompanyQuote(symbol);
+    });
+    $('watchlistList').addEventListener('click',event=>{
+      if(event.target.closest('[data-watch]'))return;
+      const card=event.target.closest('.company-card');if(!card)return;
+      const symbol=card.querySelector('[data-market-symbol]')?.dataset.marketSymbol;
+      if(symbol)openCompanyQuote(symbol);
+    });
+    $('moversTable').addEventListener('click',event=>{
+      const row=event.target.closest('tr');if(!row)return;
+      const symbol=row.querySelector('.tag')?.textContent.trim();
+      if(symbol)openCompanyQuote(symbol);
+    });
+
+    function renderTopMovers() {
+      const container = $('moversTable');
+      if (!container) return;
+      const gainersButton = $('showGainersBtn'), losersButton = $('showLosersBtn');
+      if (gainersButton) { gainersButton.classList.toggle('active',moversDirection==='gainers'); gainersButton.setAttribute('aria-pressed',String(moversDirection==='gainers')); }
+      if (losersButton) { losersButton.classList.toggle('active',moversDirection==='losers'); losersButton.setAttribute('aria-pressed',String(moversDirection==='losers')); }
+      const available = companies.map(company => ({company,quote:getDisplayQuote(selectedMarketExchange,company.symbol)}))
+        .filter(item=>item.quote&&!item.quote.error&&Number.isFinite(item.quote.price)&&Number.isFinite(item.quote.change)&&Number.isFinite(item.quote.changePercent));
+      available.sort((a,b)=>moversDirection==='gainers'?b.quote.changePercent-a.quote.changePercent:a.quote.changePercent-b.quote.changePercent);
+      const limit=Number($('moversLimit')?.value||10),ranked=available.slice(0,limit);
+      if(!ranked.length){
+        container.innerHTML='<div class="holding-empty">'+(marketDisplayMode==='simulation'?'Simulation prices are being prepared.':'No official '+selectedMarketExchange+' historical share prices loaded. Import an eligible official equity bhavcopy CSV.')+'</div>';
+      } else {
+        container.innerHTML='<table><thead><tr><th>#</th><th>Company</th><th>Symbol</th><th>Sector</th><th>Close price</th><th>Change (₹)</th><th>Change (%)</th><th>Data date</th></tr></thead><tbody>'+
+          ranked.map(({company,quote},index)=>{
+            const up=quote.change>=0,sign=up?'+':'−',movementClass=up?'quote-up':'quote-down';
+            return '<tr><td class="mover-rank">'+(index+1)+'</td><td class="mover-stock">'+escapeHtml(company.name)+'</td><td><span class="tag">'+escapeHtml(company.symbol)+'</span></td><td>'+escapeHtml(company.sector)+'</td><td>'+formatINR(quote.price)+'</td><td class="mover-change '+movementClass+'">'+sign+formatINR(Math.abs(quote.change))+'</td><td class="mover-change '+movementClass+'">'+(up?'+':'')+quote.changePercent.toFixed(2)+'%</td><td class="muted">'+escapeHtml(quote.date||'—')+'</td></tr>';
+          }).join('')+'</tbody></table>';
+      }
+      const status=$('moversUpdatedAt');
+      if(status)status.textContent=available.length?'Showing '+ranked.length+' of '+available.length+' '+selectedMarketExchange+' shares · '+(marketDisplayMode==='simulation'?'fictional moving simulation':'official historical prices')+'.':'Waiting for market prices.';
+    }
+    function csvRows(text) {
+      const rows=[];let row=[],field='',quoted=false;
+      text=String(text||'').replace(/^\uFEFF/,'');
+      for(let i=0;i<text.length;i++){
+        const c=text[i],next=text[i+1];
+        if(quoted){if(c==='"'&&next==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}
+        else if(c==='"')quoted=true;
+        else if(c===','){row.push(field);field='';}
+        else if(c==='\n'){row.push(field);rows.push(row);row=[];field='';}
+        else if(c!=='\r')field+=c;
+      }
+      if(field.length||row.length){row.push(field);rows.push(row);}
+      return rows.filter(r=>r.some(v=>String(v).trim()!==''));
+    }
+    function csvNorm(value){return String(value||'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');}
+    function csvColumn(headers,names){for(const name of names){const i=headers.findIndex(h=>csvNorm(h)===csvNorm(name));if(i>=0)return i;}return -1;}
+    function parseMarketDate(raw){
+      const value=String(raw||'').trim();let m=value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if(m)return new Date(Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3])));
+      m=value.match(/^(\d{8})$/);
+      if(m)return new Date(Date.UTC(Number(value.slice(0,4)),Number(value.slice(4,6))-1,Number(value.slice(6,8))));
+      m=value.match(/^(\d{1,2})[-/ ]([A-Za-z]{3}|\d{1,2})[-/ ](\d{2,4})$/);
+      if(m){const month=/^\d+$/.test(m[2])?Number(m[2])-1:['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase());let year=Number(m[3]);if(year<100)year+=year>=70?1900:2000;if(month>=0&&month<12)return new Date(Date.UTC(year,month,Number(m[1])));}
+      return null;
+    }
+    function marketDateISO(date){return date.toISOString().slice(0,10);}
+    function marketDateAge(date){const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());return Math.floor((today-date.getTime())/86400000);}
+    function csvPrice(value){const n=Number(String(value||'').replace(/,/g,'').trim());return Number.isFinite(n)&&n>0?n:null;}
+    function normalizedCompanyName(value){return String(value||'').toLowerCase().replace(/&/g,'and').replace(/\b(limited|ltd|company|co|corporation|corp|india)\b/g,'').replace(/[^a-z0-9]/g,'');}
+    function matchCompanySymbol(rawSymbol,rawName,exchange){
+      const symbol=String(rawSymbol||'').trim().toUpperCase();
+      if(companies.some(c=>c.symbol===symbol))return symbol;
+      if(exchange==='BSE'||rawName){
+        const target=normalizedCompanyName(rawName);
+        if(target){const match=companies.find(c=>{const candidate=normalizedCompanyName(c.name);return candidate===target||candidate.startsWith(target)||target.startsWith(candidate);});if(match)return match.symbol;}
+      }
+      return '';
+    }
+    function importEquityCsv(text,exchange){
+      const rows=csvRows(text);if(rows.length<2)throw new Error('The CSV appears to be empty.');
+      const headers=rows[0],dateCol=csvColumn(headers,['TradDt','BizDt','Trading Date','Trade Date','TRADING_DATE','DATE','TIMESTAMP']);
+      const symbolCol=csvColumn(headers,['TckrSymb','SYMBOL','SECURITY_ID','SCRIP_CD','SC_CODE','Security Code','Scrip Code']);
+      const nameCol=csvColumn(headers,['FinInstrmNm','SC_NAME','SCRIP_NAME','Security Name','Company Name','NAME']);
+      const seriesCol=csvColumn(headers,['SctySrs','SERIES','SC_GROUP','GROUP']);
+      const closeCol=csvColumn(headers,['ClsPric','CLOSE','CLOSE_PRICE','CLOSE PRICE','Close Price']);
+      const prevCol=csvColumn(headers,['PrvsClsgPric','PREVCLOSE','PREV_CLOSE','PREVIOUS CLOSE','Prev Close']);
+      if(dateCol<0||symbolCol<0||closeCol<0)throw new Error('Required columns not found. NSE UDiFF equity files normally contain TradDt, TckrSymb, SctySrs, ClsPric and PrvsClsgPric.');
+      let fileDate=null,matched=0;const quotes=new Map();
+      for(let i=1;i<rows.length;i++){
+        const r=rows[i],d=parseMarketDate(r[dateCol]);if(!d)continue;
+        if(!fileDate)fileDate=d;
+        if(marketDateISO(d)!==marketDateISO(fileDate))throw new Error('Please import one trading date per CSV file.');
+        const series=seriesCol>=0?String(r[seriesCol]||'').trim().toUpperCase():'';
+        if(exchange==='NSE'&&series&&series!=='EQ')continue;
+        const rawSymbol=String(r[symbolCol]||'').trim().toUpperCase(),rawName=nameCol>=0?String(r[nameCol]||'').trim():'';
+        const symbol=matchCompanySymbol(rawSymbol,rawName,exchange)||(exchange==='BSE'&&/^\d{5,6}$/.test(rawSymbol)?rawSymbol:(exchange==='NSE'&&/^[A-Z0-9&._-]{1,30}$/.test(rawSymbol)?rawSymbol:'')),close=csvPrice(r[closeCol]);
+        if(!symbol||!close)continue;
+        const prevClose=prevCol>=0?csvPrice(r[prevCol]):null,change=prevClose!==null?close-prevClose:null,changePercent=prevClose?change/prevClose*100:null;
+        quotes.set(marketQuoteKey(exchange,symbol),{price:close,previousClose:prevClose,change,changePercent,exchange,date:marketDateISO(fileDate),time:marketDateISO(fileDate),source:exchange+' official historical equity bhavcopy',error:false});
+        matched++;
+      }
+      if(!fileDate)throw new Error('No valid trading date found in this CSV.');
+      const age=marketDateAge(fileDate);
+      if(age<30)throw new Error('This file is '+age+' days old. Public investor-education use requires a minimum 30-day lag. Choose an older trading-date file.');
+      if(!matched)throw new Error('No cash-equity symbols matched. Select the correct NSE or BSE cash-market equity bhavcopy, not a derivatives file.');
+      return {quotes,date:marketDateISO(fileDate),count:matched,exchange,type:'equity'};
+    }
+    function importIndexCsv(text,exchange){
+      const rows=csvRows(text);if(rows.length<2)throw new Error('The index CSV appears to be empty.');
+      const headers=rows[0],dateCol=csvColumn(headers,['Index Date','HistoricalDate','Date','DATE','Trading Date','TIMESTAMP']);
+      const nameCol=csvColumn(headers,['Index Name','IndexName','Index']),closeCol=csvColumn(headers,['Closing Index Value','Close','CLOSE','Closing Value','ClosingIndexValue']);
+      const prevCol=csvColumn(headers,['Previous Closing Index Value','Previous Close','Prev Close','PREVCLOSE']);
+      const changeCol=csvColumn(headers,['Points Change','Change','PointsChange']),pctCol=csvColumn(headers,['Change (%)','Change(%)','% Change','Percentage Change','Percent Change']);
+      if(dateCol<0||nameCol<0||closeCol<0)throw new Error('Index CSV columns not recognised. Expected date, index name and closing index value.');
+      let fileDate=null;const quotes=new Map();
+      for(let i=1;i<rows.length;i++){
+        const r=rows[i],d=parseMarketDate(r[dateCol]);if(!d)continue;
+        if(!fileDate)fileDate=d;
+        if(marketDateISO(d)!==marketDateISO(fileDate))throw new Error('Please import one index trading date per CSV file.');
+        const name=csvNorm(r[nameCol]),isNifty=name.includes('nifty50')||name==='nifty',isSensex=name.includes('sensex');
+        if((exchange==='NSE'&&!isNifty)||(exchange==='BSE'&&!isSensex))continue;
+        const close=csvPrice(r[closeCol]);if(!close)continue;
+        let previous=prevCol>=0?csvPrice(r[prevCol]):null;
+        const pointChange=changeCol>=0?Number(String(r[changeCol]||'').replace(/,/g,'').trim()):NaN;
+        if(previous===null&&Number.isFinite(pointChange))previous=close-pointChange;
+        const change=previous!==null?close-previous:(Number.isFinite(pointChange)?pointChange:null);
+        let changePercent=previous?change/previous*100:null;
+        if(changePercent===null&&pctCol>=0){const pc=Number(String(r[pctCol]||'').replace(/[% ,]/g,'').trim());if(Number.isFinite(pc))changePercent=pc;}
+        const symbol=exchange==='NSE'?'^NSEI':'^BSESN';
+        quotes.set(indexQuoteKey(symbol),{price:close,previousClose:previous,change,changePercent,exchange,date:marketDateISO(fileDate),time:marketDateISO(fileDate),source:exchange+' official historical index CSV',error:false});
+      }
+      if(!fileDate)throw new Error('No valid index trading date found.');
+      const age=marketDateAge(fileDate);
+      if(age<30)throw new Error('This file is '+age+' days old. Public investor-education use requires a minimum 30-day lag. Choose an older trading-date file.');
+      if(!quotes.size)throw new Error(exchange==='NSE'?'No NIFTY 50 row found in this CSV.':'No SENSEX row found in this CSV.');
+      return {quotes,date:marketDateISO(fileDate),count:quotes.size,exchange,type:'index'};
+    }
+    function updateMarketIndexDisplays(){
+      const indexes=[
+        {quote:getDisplayIndexQuote('^NSEI'),ids:{value:'niftyValue',move:'niftyMove',time:'niftyTimestamp',homeValue:'homeNiftyValue',homeMove:'homeNiftyMove',homeTime:'homeNiftyTime'}},
+        {quote:getDisplayIndexQuote('^BSESN'),ids:{value:'sensexValue',move:'sensexMove',time:'sensexTimestamp',homeValue:'homeSensexValue',homeMove:'homeSensexMove',homeTime:'homeSensexTime'}}
+      ];
+      indexes.forEach(({quote,ids})=>{
+        const available=quote&&!quote.error&&Number.isFinite(quote.price),hasMove=available&&Number.isFinite(quote.change)&&Number.isFinite(quote.changePercent);
+        const move=hasMove
+          ?`${quote.change>=0?'+':'−'}${formatIndex(Math.abs(quote.change))} pts (${quote.change>=0?'+':''}${quote.changePercent.toFixed(2)}%) on ${quote.date}`
+          :'Import an official index-history CSV';
+        animateMarketNumber($(ids.value),available?quote.price:NaN,formatIndex,'index:'+ids.value);
+        if($(ids.move)){$(ids.move).textContent=move;$(ids.move).className='index-move '+(hasMove?(quote.change>=0?'quote-up':'quote-down'):'muted');}
+        if($(ids.time))$(ids.time).textContent=available?'Historical close · '+quote.exchange+' · '+quote.date:'No official index data loaded';
+        animateMarketNumber($(ids.homeValue),available?quote.price:NaN,formatIndex,'index:'+ids.homeValue);
+        if($(ids.homeMove)){$(ids.homeMove).textContent=move;$(ids.homeMove).className='index-move '+(hasMove?(quote.change>=0?'quote-up':'quote-down'):'muted');}
+        if($(ids.homeTime))$(ids.homeTime).textContent=available?'Historical close · '+quote.date:'No official index data loaded';
+      });
+    }
+    function renderAdditionalIndices(){
+      const target=$('additionalIndexList');if(!target)return;
+      const rows=[...quoteCache.values()].filter(q=>q&&q.type==='index'&&q.exchange==='NSE'&&q.symbol!=='^NSEI'&&Number.isFinite(q.price))
+        .sort((a,b)=>String(a.name||a.symbol).localeCompare(String(b.name||b.symbol)));
+      if(!rows.length){target.innerHTML='<div class="holding-empty">No additional NSE index records are available in the current snapshot.</div>';return;}
+      target.innerHTML='<div class="table-wrap"><table><thead><tr><th>Index</th><th>Close</th><th>Change</th><th>Change %</th><th>Data date</th></tr></thead><tbody>'+
+        rows.map(q=>{const up=Number(q.change)>=0,has=Number.isFinite(Number(q.changePercent));return '<tr><td><strong>'+escapeHtml(q.name||q.symbol)+'</strong><br><small class="muted">'+escapeHtml(q.symbol)+'</small></td><td>'+formatIndex(q.price)+'</td><td class="'+(Number.isFinite(Number(q.change))?(up?'quote-up':'quote-down'):'muted')+'">'+(Number.isFinite(Number(q.change))?(up?'+':'−')+formatIndex(Math.abs(Number(q.change))):'—')+'</td><td class="'+(has?(up?'quote-up':'quote-down'):'muted')+'">'+(has?(up?'+':'')+Number(q.changePercent).toFixed(2)+'%':'—')+'</td><td class="muted">'+escapeHtml(q.date||'—')+'</td></tr>';}).join('')+
+        '</tbody></table></div>';
+    }
+    function refreshQuotes({silent=false}={}){
+      renderCompanies();renderTopMovers();renderWatchlist();renderPortfolio();updateWalletDisplays();updateMarketIndexDisplays();renderAdditionalIndices();
+      const loaded=[...quoteCache.values()].filter(q=>q&&!q.error&&Number.isFinite(q.price)).length;
+      const status=$('quoteUpdatedAt');
+      if(status)status.textContent=loaded?'Loaded '+loaded+' official historical quote records. See each card for its exchange and data date.':'No official historical prices imported yet.';
+      if(!silent&&!loaded)showToast('No official exchange prices loaded. Import an eligible historical CSV (30+ days old).');
+    }
+    async function loadDelayedMarketQuotes({silent=false}={}){
+      if(quoteFetchRunning)return false;
+      quoteFetchRunning=true;
+      const status=$('delayedFeedStatus');
+      try{
+        const feedUrl=new URL('data/market-quotes.json',document.baseURI);
+        feedUrl.searchParams.set('refresh',String(Date.now()));
+        const response=await fetch(feedUrl.toString(),{cache:'no-store'});
+        if(!response.ok)throw new Error('The automatic quote file is not available yet.');
+        const feed=await response.json();
+        if(feed.status!=='ok')throw new Error(feed.message||'The automatic delayed feed has not been enabled.');
+        const parsedDate=parseMarketDate(feed.dataDate);
+        if(!parsedDate)throw new Error('The feed does not contain a valid exchange trading date.');
+        const age=marketDateAge(parsedDate);
+        if(age<30)throw new Error('Automatic feed rejected: its data is only '+age+' days old; at least 30 days are required.');
+        if(!Array.isArray(feed.quotes)||!feed.quotes.length)throw new Error('The delayed feed contains no quote records.');
+        mergeExchangeDirectory(feed.quotes);
+        let loaded=0;
+        for(const item of feed.quotes){
+          const price=Number(item.price),date=String(item.date||feed.dataDate),key=String(item.key||'');
+          if(!Number.isFinite(price)||price<=0||date!==feed.dataDate||!/^(NSE|BSE|INDEX):/.test(key))continue;
+          const existing=quoteCache.get(key);
+          if(existing&&existing.date&&existing.date>date)continue;
+          quoteCache.set(key,{
+            price,
+            previousClose:item.previousClose===null?null:Number(item.previousClose),
+            change:item.change===null?null:Number(item.change),
+            changePercent:item.changePercent===null?null:Number(item.changePercent),
+            exchange:String(item.exchange||''),type:String(item.type||''),name:String(item.name||item.symbol||''),symbol:String(item.symbol||''),date,time:date,
+            source:String(item.source||'Official historical exchange report'),error:false
+          });
+          loaded++;
+        }
+        if(!loaded)throw new Error('No usable share or index quotes were found in the automatic data file.');
+        accountData.marketDataMeta.Automatic=feed.dataDate;
+        saveUserData();
+        refreshQuotes({silent:true});
+        const equityRows=feed.quotes.filter(q=>q.type==='equity'),nseCount=equityRows.filter(q=>q.exchange==='NSE').length,bseCount=equityRows.filter(q=>q.exchange==='BSE').length;
+        $('marketSnapshotState').textContent='Verified historical snapshot available · '+feed.dataDate;
+        $('marketSnapshotMeta').textContent=age+' days delayed · '+new Date(feed.generatedAt||Date.now()).toLocaleString();
+        $('marketCoverageMeta').textContent='NSE cash equities: '+nseCount+' · BSE cash equities: '+bseCount+' · NSE indices: '+feed.quotes.filter(q=>q.type==='index'&&q.exchange==='NSE').length+' · BSE indices: '+feed.quotes.filter(q=>q.type==='index'&&q.exchange==='BSE').length;
+        const settingsFeed=$('settingsFeedStatus');if(settingsFeed)settingsFeed.textContent='Snapshot '+feed.dataDate+' · '+age+' days delayed · '+loaded+' quote records.';
+        const label='Auto-loaded '+loaded+' official delayed quotes for '+feed.dataDate+' ('+age+' days old). Updated '+new Date(feed.generatedAt||Date.now()).toLocaleString()+'.';
+        if(status){status.textContent=label+' Last checked '+new Date().toLocaleTimeString()+'.';status.style.color='#5ce0ae';}
+        $('quoteUpdatedAt').textContent=marketDisplayMode==='official'?label:'Official delayed data refreshed in the background · '+feed.dataDate+'.';
+        if(marketDisplayMode==='official')$('moversUpdatedAt').textContent='Ranked from official historical closes dated '+feed.dataDate+'.';
+        return true;
+      }catch(error){
+        const message='Automatic delayed feed: '+(error.message||'not available');
+        const snapshotState=$('marketSnapshotState');if(snapshotState)snapshotState.textContent='No authorised historical snapshot available';
+        const snapshotMeta=$('marketSnapshotMeta');if(snapshotMeta)snapshotMeta.textContent='Waiting for the repository data workflow';
+        const settingsFeed=$('settingsFeedStatus');if(settingsFeed)settingsFeed.textContent='No authorised snapshot published yet. The automatic workflow remains disabled until data-sharing permission is confirmed.';
+        if(status){status.textContent=message;status.style.color='#aab6cb';}
+        if(status)status.textContent=message+' Last checked '+new Date().toLocaleTimeString()+'.';
+        if(!silent)showToast(message);
+        return false;
+      }finally{quoteFetchRunning=false;}
+    }
+    async function handleMarketCsv(file){
+      if(!file)return;
+      const exchange=$('marketDataExchange').value,type=$('marketDataType').value,status=$('marketCsvStatus');
+      status.textContent='Reading '+file.name+'…';status.style.color='#aab6cb';
+      try{
+        const text=await file.text(),result=type==='index'?importIndexCsv(text,exchange):importEquityCsv(text,exchange);
+        if(type==='equity')for(const key of [...quoteCache.keys()])if(key.startsWith(exchange+':'))quoteCache.delete(key);
+        for(const [key,quote] of result.quotes)quoteCache.set(key,quote);
+        accountData.marketDataMeta[exchange+(type==='index'?'Index':'Equity')]=result.date;
+        saveUserData();selectedMarketExchange=exchange;$('marketDataExchange').value=exchange;
+        refreshQuotes({silent:true});
+        status.textContent='Imported '+result.count+' '+(type==='index'?'index record(s)':'matched cash-equity share close(s)')+' from '+exchange+' for '+result.date+'.';
+        status.style.color='#5ce0ae';$('quoteUpdatedAt').textContent=status.textContent;$('moversUpdatedAt').textContent='Ranked using '+exchange+' historical closes dated '+result.date+'.';
+        showToast(status.textContent);
+      }catch(error){status.textContent=error.message||'Could not import this CSV file.';status.style.color='#ff9aa8';showToast(status.textContent);}
+      finally{$('marketCsvFile').value='';}
+    }
+    function portfolioKey(exchange,symbol) { return exchange + ':' + symbol.toUpperCase(); }
+    function calculatePortfolio() {
+      const ordered = [...accountData.transactions].sort((a,b) => String(a.date).localeCompare(String(b.date)) || Number(a.createdAt||0)-Number(b.createdAt||0));
+      const positions = new Map();
+      let realized = 0, dividends = 0;
+      for (const tx of ordered) {
+        const key = portfolioKey(tx.exchange,tx.symbol);
+        if (tx.type === 'DIVIDEND') { dividends += Number(tx.amount||0) - Number(tx.charges||0); continue; }
+        if (!positions.has(key)) positions.set(key,{exchange:tx.exchange,symbol:tx.symbol,lots:[],realized:0});
+        const p = positions.get(key), qty = Number(tx.quantity), price = Number(tx.price), charges = Number(tx.charges||0);
+        if (tx.type === 'BUY') p.lots.push({quantity:qty,unitCost:price + (qty ? charges/qty : 0)});
+        if (tx.type === 'SELL') {
+          let remaining = qty, sellNet = price - (qty ? charges/qty : 0), matchedCost = 0;
+          while (remaining > 0.0000001 && p.lots.length) {
+            const lot = p.lots[0], take = Math.min(remaining,lot.quantity);
+            matchedCost += take * lot.unitCost; lot.quantity -= take; remaining -= take;
+            if (lot.quantity <= 0.0000001) p.lots.shift();
+          }
+          const gain = qty * sellNet - matchedCost;
+          p.realized += gain; realized += gain;
+        }
+      }
+      const rows = [...positions.values()].map(p => {
+        const quantity = p.lots.reduce((n,l) => n+l.quantity,0);
+        const cost = p.lots.reduce((n,l) => n+l.quantity*l.unitCost,0);
+        const avg = quantity ? cost/quantity : 0;
+        const current = Number(accountData.prices[portfolioKey(p.exchange,p.symbol)]);
+        const displayQuote = getDisplayQuote(p.exchange,p.symbol);
+        const hasImportedPrice = !!(displayQuote && !displayQuote.simulated && !displayQuote.error && Number.isFinite(displayQuote.price) && displayQuote.price > 0);
+        const hasSimulationPrice = !!(displayQuote && displayQuote.simulated && Number.isFinite(displayQuote.price) && displayQuote.price > 0);
+        const hasManualPrice = Number.isFinite(current) && current > 0;
+        const hasMarketPrice = hasImportedPrice || hasSimulationPrice;
+        const marketPrice = hasMarketPrice ? displayQuote.price : (hasManualPrice ? current : avg);
+        return {...p,quantity,cost,averageCost:avg,marketPrice,marketValue:quantity*marketPrice,unrealized:quantity*(marketPrice-avg),hasManualPrice,hasImportedPrice,hasSimulationPrice,priceDate:hasImportedPrice?displayQuote.date:null};
+      }).filter(p => p.quantity > 0.0000001);
+      return {rows,realized,dividends,totalRealized:realized+dividends};
+    }
+    function updateWalletDisplays() {
+      const summary = calculatePortfolio();
+      const invested = summary.rows.reduce((n,p)=>n+p.cost,0);
+      const market = summary.rows.reduce((n,p)=>n+p.marketValue,0);
+      const unrealized = market-invested;
+      const realized = summary.totalRealized;
+      const set = (id,value) => { if ($(id)) $(id).textContent=value; };
+      set('investedValue',formatINR(invested)); set('accountValue',formatINR(market));
+      set('pnlValue',formatINR(unrealized)); set('realizedHomeValue',formatINR(realized));
+      set('portfolioCost',formatINR(invested)); set('portfolioMarket',formatINR(market));
+      set('portfolioPnl',(unrealized>0?'+':'')+formatINR(unrealized));
+      set('portfolioRealized',(realized>0?'+':'')+formatINR(realized));
+      set('portfolioPnlPct',(invested ? (unrealized/invested*100).toFixed(2) : '0.00')+'% unrealized return');
+      ['pnlValue','portfolioPnl','portfolioRealized','realizedHomeValue'].forEach(id=>{
+        if ($(id)) $(id).className='stat-value '+((id==='portfolioRealized'||id==='realizedHomeValue'?realized:unrealized)>=0?'pnl-positive':'pnl-negative');
+      });
+    }
+    function renderPortfolio() {
+      if (!$('portfolioHoldings')) return;
+      const summary = calculatePortfolio();
+      $('holdingCount').textContent=summary.rows.length+' position'+(summary.rows.length===1?'':'s');
+      if (!summary.rows.length) {
+        $('portfolioHoldings').innerHTML='<div class="holding-empty">No holdings recorded yet. Add your first completed purchase above.</div>';
+      } else {
+        $('portfolioHoldings').innerHTML='<table><thead><tr><th>Company / Symbol</th><th>Exchange</th><th>Quantity</th><th>Avg. cost</th><th>Current price (₹)</th><th>Market value</th><th>Unrealized P/L</th></tr></thead><tbody>'+
+          summary.rows.map(p=>{
+            const company=companies.find(c=>c.symbol===p.symbol);
+            return '<tr><td><strong>'+escapeHtml(company?company.name:p.symbol)+'</strong><br><small class="muted">'+escapeHtml(p.symbol)+'</small></td><td><span class="tag">'+escapeHtml(p.exchange)+'</span></td><td>'+p.quantity+'</td><td>'+formatINR(p.averageCost)+'</td><td>'+(p.hasImportedPrice?'<strong>'+formatINR(p.marketPrice)+'</strong><br><small class="muted">Official historical close · '+escapeHtml(p.priceDate)+'</small>':(p.hasSimulationPrice?'<strong>'+formatINR(p.marketPrice)+'</strong><br><small class="muted">SIMULATED · moving price</small>':'<input class="price-edit" type="number" min="0.01" step="0.01" placeholder="'+p.averageCost.toFixed(2)+'" value="'+(p.hasManualPrice?p.marketPrice:'')+'" data-price-key="'+escapeHtml(portfolioKey(p.exchange,p.symbol))+'" aria-label="Manual current price for '+escapeHtml(p.symbol)+' on '+escapeHtml(p.exchange)+'">'))+'</td><td>'+formatINR(p.marketValue)+'</td><td class="'+(p.unrealized>=0?'pnl-positive':'pnl-negative')+'">'+(p.unrealized>0?'+':'')+formatINR(p.unrealized)+'</td></tr>';
+          }).join('')+'</tbody></table>';
+      }
+      const txs=[...accountData.transactions].sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(b.createdAt||0)-Number(a.createdAt||0));
+      $('transactionCount').textContent=txs.length+' record'+(txs.length===1?'':'s');
+      $('portfolioTransactions').innerHTML=txs.length?'<table><thead><tr><th>Date</th><th>Type</th><th>Company</th><th>Exchange</th><th>Quantity</th><th>Price / Amount</th><th>Charges</th><th></th></tr></thead><tbody>'+
+        txs.map(tx=>'<tr><td>'+escapeHtml(tx.date)+'</td><td><span class="tag">'+escapeHtml(tx.type)+'</span></td><td>'+escapeHtml(tx.symbol)+'</td><td>'+escapeHtml(tx.exchange)+'</td><td>'+(tx.type==='DIVIDEND'?'—':tx.quantity)+'</td><td>'+formatINR(tx.price)+'</td><td>'+formatINR(tx.charges||0)+'</td><td><button class="btn btn-danger tx-delete" type="button" data-delete-tx="'+escapeHtml(tx.id)+'">Delete</button></td></tr>').join('')+'</tbody></table>':'<div class="holding-empty">Your completed purchases, sales and dividends will appear here.</div>';
+      updateWalletDisplays();
+    }
+    function addPortfolioTransaction(event) {
+      event.preventDefault();
+      const feedback=$('transactionFeedback');
+      const report=(message,success=false)=>{
+        if(feedback){feedback.textContent=message;feedback.className='form-feedback'+(success?' success':'');}
+        showToast(message);
+      };
+      if(!currentUser) return report('Please sign in before saving a transaction.');
+      const type=$('txType').value, exchange=$('txExchange').value, symbol=$('txSymbol').value.trim().toUpperCase();
+      const date=$('txDate').value, quantity=type==='DIVIDEND'?0:Number($('txQuantity').value), price=Number($('txPrice').value), charges=Number($('txCharges').value||0);
+      if(!symbol){$('txSymbol').focus();return report('Enter the company symbol, for example RELIANCE.');}
+      if(!/^[A-Z0-9.&_-]{1,24}$/.test(symbol)){$('txSymbol').focus();return report('Enter a valid company symbol.');}
+      if(!date){$('txDate').focus();return report('Choose the transaction date.');}
+      if(type!=='DIVIDEND'&&(!Number.isFinite(quantity)||quantity<=0)){$('txQuantity').focus();return report('Enter a quantity greater than zero.');}
+      if(!Number.isFinite(price)||price<=0){$('txPrice').focus();return report('Enter a price or dividend amount greater than zero.');}
+      if(!Number.isFinite(charges)||charges<0){$('txCharges').focus();return report('Charges cannot be negative.');}
+      if(type==='SELL') {
+        const position=calculatePortfolio().rows.find(p=>p.exchange===exchange&&p.symbol===symbol);
+        if(!position||quantity>position.quantity+0.0000001) return report('Sale quantity exceeds the shares recorded for this company and exchange.');
+      }
+      accountData.transactions.push({id:'tx_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),type,exchange,symbol,date,quantity,price,amount:type==='DIVIDEND'?price:0,charges,createdAt:Date.now()});
+      saveUserData();
+      $('portfolioTransactionForm').reset();
+      $('txDate').value=new Date().toISOString().slice(0,10);
+      $('txCharges').value='0';
+      $('txQuantity').disabled=false;
+      $('txQuantity').required=true;
+      $('txFormHint').textContent='Enter the completed purchase as shown in your broker contract note. Exchange is required.';
+      renderPortfolio();
+      report('Transaction saved to your portfolio.',true);
+    }
+    $('portfolioTransactionForm').addEventListener('submit',addPortfolioTransaction);
+    $('txType').addEventListener('change',()=>{
+      const dividend=$('txType').value==='DIVIDEND';
+      $('txQuantity').disabled=dividend; $('txQuantity').required=!dividend;
+      $('txFormHint').textContent=dividend?'Enter the dividend amount received. Exchange identifies the listed share.':'Enter the completed transaction from your broker contract note. Exchange is required.';
+    });
+    $('txDate').value=new Date().toISOString().slice(0,10);
+    $('portfolioHoldings').addEventListener('change',event=>{
+      const input=event.target.closest('[data-price-key]'); if(!input)return;
+      const value=Number(input.value);
+      if(!Number.isFinite(value)||value<=0){delete accountData.prices[input.dataset.priceKey];}
+      else accountData.prices[input.dataset.priceKey]=value;
+      saveUserData(); renderPortfolio();
+    });
+    $('portfolioTransactions').addEventListener('click',event=>{
+      const button=event.target.closest('[data-delete-tx]'); if(!button)return;
+      if(!confirm('Delete this portfolio record? Your profit calculations will be recalculated.'))return;
+      accountData.transactions=accountData.transactions.filter(tx=>tx.id!==button.dataset.deleteTx);
+      saveUserData(); renderPortfolio(); showToast('Portfolio record deleted.');
+    });
+
+    function renderWatchlist() {
+      const list = companies.filter(c => accountData.watchlist.includes(c.symbol));
+      $('watchlistList').innerHTML = list.length ? list.map(companyCard).join('') : '<div class="panel" style="grid-column:1/-1"><div class="empty-state"><div><div class="empty-icon">☆</div><strong>Your watchlist is empty</strong><p>Open Markets and tap the star beside a company to add it here.</p><button class="btn btn-primary" type="button" data-goto="markets" style="margin-top:13px">Browse companies</button></div></div></div>';
+    }
+
+    $('googleBtn').addEventListener('click', async () => {
+      if (!auth) return setAuthMessage('Firebase is not connected yet.', 'error');
+      $('googleBtn').disabled = true; setAuthMessage(pendingGithubCredential ? 'Sign in with the Google account you already use for FinSim. GitHub will then be linked automatically…' : 'Opening Google sign-in…');
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({prompt:'select_account'});
+        const result = await auth.signInWithPopup(provider);
+
+        // If GitHub reported an existing Google account, link that pending GitHub credential
+        // to the Google-authenticated Firebase user instead of creating a second account.
+        if (pendingGithubCredential) {
+          if (pendingGithubEmail && result.user.email &&
+              pendingGithubEmail.toLowerCase() !== result.user.email.toLowerCase()) {
+            pendingGithubCredential = null;
+            pendingGithubEmail = null;
+            setAuthMessage('Please choose the same Google email address that matches your GitHub account, then try GitHub linking again.', 'error');
+            return;
+          }
+          await result.user.linkWithCredential(pendingGithubCredential);
+          pendingGithubCredential = null;
+          pendingGithubEmail = null;
+          await result.user.reload();
+          setAuthMessage('GitHub is now linked to your existing FinSim account. You can use Google or GitHub next time.', 'success');
+          showToast('GitHub linked successfully!');
+        }
+      } catch (error) {
+        if (error.code === 'auth/credential-already-in-use') {
+          pendingGithubCredential = null;
+          pendingGithubEmail = null;
+          setAuthMessage('That GitHub account is already linked to another FinSim account. Contact support before changing accounts.', 'error');
+        } else {
+          setAuthMessage(readableAuthError(error), 'error');
+        }
+      } finally { $('googleBtn').disabled = false; }
+    });
+
+    $('githubBtn').addEventListener('click', async () => {
+      if (!auth) return setAuthMessage('Firebase is not connected yet.', 'error');
+      $('githubBtn').disabled = true;
+      setAuthMessage('Opening GitHub sign-in…');
+      try {
+        const provider = new firebase.auth.GithubAuthProvider();
+        provider.addScope('read:user');
+        provider.addScope('user:email');
+        await auth.signInWithPopup(provider);
+      } catch (error) {
+        if (error.code === 'auth/account-exists-with-different-credential' && error.credential) {
+          pendingGithubCredential = error.credential;
+          pendingGithubEmail = error.email || null;
+          setAuthMessage('This email already has a FinSim account. Click Continue with Google and choose the same email. We will link GitHub automatically.', 'error');
+        } else {
+          setAuthMessage(readableAuthError(error), 'error');
+        }
+      } finally {
+        $('githubBtn').disabled = false;
+      }
+    });
+    async function signOut() {
+      if (!auth) return;
+      try { await auth.signOut(); showToast('Signed out successfully.'); }
+      catch (error) { showToast(readableAuthError(error)); }
+    }
+    $('signOutBtn').addEventListener('click', signOut);
+    $('settingsSignOut').addEventListener('click', signOut);
+    $('menuBtn').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+    document.querySelectorAll('.nav button').forEach(button => button.addEventListener('click', () => navigate(button.dataset.page)));
+    document.addEventListener('click', event => {
+      const goto = event.target.closest('[data-goto]');
+      if (goto) navigate(goto.dataset.goto);
+      const watch = event.target.closest('[data-watch]');
+      if (watch && currentUser) {
+        const symbol = watch.dataset.watch;
+        accountData.watchlist = accountData.watchlist.includes(symbol) ? accountData.watchlist.filter(s => s !== symbol) : [...accountData.watchlist, symbol];
+        saveUserData(); renderCompanies(); renderWatchlist();
+      }
+    });
+    $('marketSearch').addEventListener('input', renderCompanies);
+    $('sectorFilter').addEventListener('change', renderCompanies);
+    $('marketDataExchange').addEventListener('change',event=>{selectedMarketExchange=event.target.value;preferences.defaultExchange=selectedMarketExchange;savePreferences();if($('prefExchange'))$('prefExchange').value=selectedMarketExchange;renderCompanies();renderTopMovers();renderWatchlist();});
+    $('loadDelayedQuotesBtn').addEventListener('click',()=>loadDelayedMarketQuotes());
+    $('settingsRefreshSnapshot')?.addEventListener('click',async()=>{const button=$('settingsRefreshSnapshot');button.disabled=true;button.textContent='Checking…';try{await loadDelayedMarketQuotes();}finally{button.disabled=false;button.textContent='Check now';}});
+    $('refreshQuotesBtn').addEventListener('click',()=>$('marketCsvFile').click());
+    $('marketCsvFile').addEventListener('change',event=>handleMarketCsv(event.target.files[0]));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUser)loadDelayedMarketQuotes({silent:true});});
+    let snapshotRefreshTimer=null;
+    function scheduleSnapshotChecks(){
+      if(snapshotRefreshTimer)clearInterval(snapshotRefreshTimer);
+      // Re-fetch the published quote snapshot every 60 seconds while signed in.
+      // This updates the browser when the repository publishes a newer snapshot;
+      // it does not turn 31+ day delayed data into live/intraday prices.
+      snapshotRefreshTimer=setInterval(()=>{
+        if(currentUser&&!document.hidden)loadDelayedMarketQuotes({silent:true});
+      },60*1000);
+    }
+    scheduleSnapshotChecks();
+    document.querySelectorAll('[data-mover-direction]').forEach(button => {
+      button.addEventListener('click', () => {
+        moversDirection = button.dataset.moverDirection;
+        renderTopMovers();
+      });
+    });
+    $('moversLimit').addEventListener('change', renderTopMovers);
+    const liveStatus=$('settingsLiveStatus');if(liveStatus)liveStatus.textContent='Not connected — no licensed real-time provider or secure streaming backend is configured. Historical snapshots only.';
+    const prefExchange=$('prefExchange'),prefAccent=$('prefAccent'),prefDensity=$('prefDensity'),prefRefresh=$('prefRefresh'),prefMotion=$('prefMotion');
+    function syncPreferenceControls(){if(!prefExchange)return;prefExchange.value=preferences.defaultExchange;prefAccent.value=preferences.accent;prefDensity.value=preferences.density;if(prefRefresh)prefRefresh.value='1';prefMotion.checked=!!preferences.reducedMotion;}
+    syncPreferenceControls();
+    [prefExchange,prefAccent,prefDensity,prefRefresh,prefMotion].forEach(control=>control&&control.addEventListener('change',()=>{
+      preferences.defaultExchange=prefExchange.value;preferences.accent=prefAccent.value;preferences.density=prefDensity.value;preferences.refreshHours=1;preferences.reducedMotion=prefMotion.checked;
+      applyPreferences();savePreferences();scheduleSnapshotChecks();selectedMarketExchange=preferences.defaultExchange;$('marketDataExchange').value=selectedMarketExchange;renderCompanies();renderTopMovers();renderWatchlist();showToast('Dashboard preferences saved.');
+    }));
+    $('resetPreferences').addEventListener('click',()=>{preferences={density:'comfortable',accent:'teal',refreshHours:6,reducedMotion:false,defaultExchange:'NSE'};applyPreferences();savePreferences();syncPreferenceControls();scheduleSnapshotChecks();$('marketDataExchange').value='NSE';renderCompanies();renderTopMovers();renderWatchlist();showToast('Default preferences restored.');});
+
+    $('refreshMoversBtn').addEventListener('click', () => $('marketCsvFile').click());
+
+    // Firebase Authentication needs an HTTP(S) origin. Opening this HTML
+    // directly as file:// prevents Firebase sign-in from working.
+    if (window.location.protocol === 'file:') {
+      setAuthMessage('Open FinSim using Start_FinSim_India.bat, then visit http://localhost:5500/FinSim_India.html to use Google sign-in.', 'error');
+      $('googleBtn').disabled = true;
+      $('githubBtn').disabled = true;
+      return;
+    }
+
+    function loadSdkScript(url, isReady, label) {
+      if (isReady()) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        let settled = false;
+        const finish = (error) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          if (error) { script.remove(); reject(error); }
+          else resolve();
+        };
+        const timer = setTimeout(() => finish(new Error(label + ' download timed out.')), 14000);
+        script.src = url;
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.onload = () => isReady()
+          ? finish()
+          : finish(new Error(label + ' loaded, but its API was not available.'));
+        script.onerror = () => finish(new Error(label + ' could not be downloaded.'));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function loadFirebaseSdk() {
+      // If Google's CDN is blocked on a network, try the same official Firebase
+      // compat bundles through jsDelivr. Both bundles use the same SDK version.
+      // Pin to the Firebase JS SDK version currently documented by Firebase.
+      // The previous file requested 13.2.0. Use the compat CDN version currently
+      // listed in Firebase's web SDK documentation, with package-CDN fallbacks.
+      const mirrors = [
+        { name: 'Official Firebase CDN 12.19.0', base: 'https://www.gstatic.com/firebasejs/12.19.0/', app: 'firebase-app-compat.js', auth: 'firebase-auth-compat.js' },
+        { name: 'UNPKG fallback 12.19.0', base: 'https://unpkg.com/firebase@12.19.0/', app: 'firebase-app-compat.js', auth: 'firebase-auth-compat.js' },
+        { name: 'jsDelivr fallback 12.19.0', base: 'https://cdn.jsdelivr.net/npm/firebase@12.19.0/', app: 'firebase-app-compat.js', auth: 'firebase-auth-compat.js' }
+      ];
+      const failures = [];
+      for (const mirror of mirrors) {
+        try {
+          await loadSdkScript(mirror.base + mirror.app,
+            () => !!(window.firebase && typeof window.firebase.initializeApp === 'function'),
+            'Firebase App SDK');
+          await loadSdkScript(mirror.base + mirror.auth,
+            () => !!(window.firebase && typeof window.firebase.auth === 'function'),
+            'Firebase Authentication SDK');
+          return mirror.name;
+        } catch (error) {
+          failures.push(mirror.name + ': ' + error.message);
+        }
+      }
+      throw new Error('Firebase SDK could not be downloaded from the official Firebase CDN. Check your internet connection or browser/network settings, then click Retry Firebase connection. Details: ' + failures.join(' | '));
+    }
+
+    async function initializeFirebase() {
+      $('retrySdkBtn').classList.add('hidden');
+      $('googleBtn').disabled = true;
+      $('githubBtn').disabled = true;
+      setAuthMessage('Connecting to Firebase Authentication. Please keep this page open…');
+      showAuth();
+      try {
+        const source = await loadFirebaseSdk();
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+        auth.onAuthStateChanged(user => {
+          if (user) showApp(user); else showAuth();
+        }, error => setAuthMessage(readableAuthError(error), 'error'));
+        $('googleBtn').disabled = false;
+        $('githubBtn').disabled = false;
+        setAuthMessage('Firebase is connected (' + source + '). Continue with Google or GitHub to sign in.', 'success');
+      } catch (error) {
+        auth = null;
+        $('googleBtn').disabled = true;
+        $('githubBtn').disabled = true;
+        showAuth();
+        setAuthMessage(error.message || 'Firebase initialization failed. Check the SDK connection.', 'error');
+        $('retrySdkBtn').classList.remove('hidden');
+      }
+    }
+
+    $('retrySdkBtn').addEventListener('click', initializeFirebase);
+    initializeFirebase();
+    // No background market polling: refreshes are based only on official historical CSVs imported by the user.
+    // Register the PWA service worker when FinSim is served from GitHub Pages or another HTTPS host.
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/FinSim-India/service-worker.js', {scope:'/FinSim-India/'})
+          .catch(error => console.warn('FinSim service worker registration failed:', error));
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
