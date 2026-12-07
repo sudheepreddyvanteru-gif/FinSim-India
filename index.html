@@ -198,6 +198,33 @@
     }
     /* ===== END PREMIUM TERMINAL SKIN ===== */
   
+  
+    .quote-detail-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(3,10,20,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+    .quote-detail-backdrop.open{display:flex}
+    .quote-detail{width:min(880px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--panel,#101b2b);border:1px solid rgba(130,160,190,.24);border-radius:22px;box-shadow:0 28px 90px rgba(0,0,0,.48);padding:24px}
+    .quote-detail-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+    .quote-detail-company{display:flex;gap:12px;align-items:center;min-width:0}
+    .quote-detail-company h2{margin:0;font-size:clamp(20px,4vw,30px);letter-spacing:-.04em}
+    .quote-detail-company p{margin:5px 0 0;color:var(--muted,#9eacc0);font-size:12px}
+    .quote-detail-close{border:1px solid rgba(140,160,190,.28);background:transparent;color:inherit;border-radius:12px;width:38px;height:38px;font-size:22px;cursor:pointer}
+    .quote-detail-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px;margin:25px 0 8px}
+    .quote-detail-price strong{font-size:clamp(30px,6vw,46px);letter-spacing:-.05em}
+    .quote-detail-price span{font-weight:700}
+    .quote-detail-sub{font-size:12px;color:var(--muted,#9eacc0);margin-bottom:18px}
+    .quote-detail-range{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 12px}
+    .quote-detail-range button{border:1px solid rgba(140,160,190,.24);background:transparent;color:inherit;border-radius:9px;padding:7px 13px;font-size:12px}
+    .quote-detail-range button.active{background:rgba(55,190,170,.15);border-color:#39bba9;color:#5edbc7}
+    .quote-detail-chart{height:245px;border-radius:14px;background:linear-gradient(180deg,rgba(50,180,150,.07),transparent);overflow:hidden}
+    .quote-detail-chart svg{width:100%;height:100%;display:block}
+    .quote-detail-empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted,#9eacc0);font-size:13px;padding:25px}
+    .quote-detail-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+    .quote-detail-stat{background:rgba(130,160,190,.07);border:1px solid rgba(130,160,190,.13);border-radius:12px;padding:13px}
+    .quote-detail-stat small{display:block;color:var(--muted,#9eacc0);font-size:10px;margin-bottom:7px}
+    .quote-detail-stat strong{font-size:14px;overflow-wrap:anywhere}
+    .company-card{cursor:pointer}
+    .company-card .watch-btn{position:relative;z-index:2}
+    @media(max-width:620px){.quote-detail{padding:17px;border-radius:17px}.quote-detail-chart{height:190px}.quote-detail-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
   </style>
 </head>
 <body>
@@ -372,6 +399,26 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <div class="quote-detail-backdrop" id="quoteDetailBackdrop" role="dialog" aria-modal="true" aria-labelledby="quoteDetailTitle">
+    <section class="quote-detail">
+      <div class="quote-detail-head">
+        <div class="quote-detail-company"><div class="company-mark" id="quoteDetailMark">—</div><div><h2 id="quoteDetailTitle">Company</h2><p id="quoteDetailSubtitle">NSE · Company quote</p></div></div>
+        <button class="quote-detail-close" id="quoteDetailClose" type="button" aria-label="Close quote details">×</button>
+      </div>
+      <div class="quote-detail-price"><strong id="quoteDetailPrice">—</strong><span id="quoteDetailMove" class="muted">No quote available</span></div>
+      <div class="quote-detail-sub" id="quoteDetailDate">Waiting for verified market data</div>
+      <div class="quote-detail-range"><button type="button" class="active" disabled>1W · 5 sessions</button></div>
+      <div class="quote-detail-chart" id="quoteDetailChart"><div class="quote-detail-empty">One-week chart appears when archived daily prices are available.</div></div>
+      <div class="quote-detail-stats">
+        <div class="quote-detail-stat"><small>Open</small><strong id="quoteDetailOpen">—</strong></div>
+        <div class="quote-detail-stat"><small>High</small><strong id="quoteDetailHigh">—</strong></div>
+        <div class="quote-detail-stat"><small>Low</small><strong id="quoteDetailLow">—</strong></div>
+        <div class="quote-detail-stat"><small>Previous close</small><strong id="quoteDetailPrev">—</strong></div>
+      </div>
+      <p class="muted" id="quoteDetailHistoryNote" style="font-size:11px;line-height:1.6;margin:16px 0 0">Historical prices are shown only when present in verified daily snapshots. Public data is delayed by at least 31 days.</p>
+    </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -630,7 +677,7 @@
         : quote
           ? `<small>${escapeHtml(quote.exchange)} historical close · ${escapeHtml(quote.date || 'unknown')}</small>`
           : `<small class="quote-unavailable">No official ${selectedMarketExchange} data loaded</small>`;
-      return `<article class="company-card"><div class="company-mark">${escapeHtml(company.symbol.slice(0,2))}</div><div class="company-meta"><strong title="${escapeHtml(company.name)}">${escapeHtml(company.name)}</strong><small>${escapeHtml(company.symbol)} · ${escapeHtml(company.sector)}</small>${state}</div><div class="company-quote"><strong class="market-number" data-market-symbol="${escapeHtml(company.symbol)}">${price}</strong>${moveMarkup(quote)}</div><button class="watch-btn ${watched?'on':''}" type="button" data-watch="${escapeHtml(company.symbol)}" aria-label="${watched?'Remove from':'Add to'} watchlist">${watched?'★':'☆'}</button></article>`;
+      return `<article class="company-card" role="button" tabindex="0" aria-label="View ${escapeHtml(company.name)} quote details"><div class="company-mark">${escapeHtml(company.symbol.slice(0,2))}</div><div class="company-meta"><strong title="${escapeHtml(company.name)}">${escapeHtml(company.name)}</strong><small>${escapeHtml(company.symbol)} · ${escapeHtml(company.sector)}</small>${state}</div><div class="company-quote"><strong class="market-number" data-market-symbol="${escapeHtml(company.symbol)}">${price}</strong>${moveMarkup(quote)}</div><button class="watch-btn ${watched?'on':''}" type="button" data-watch="${escapeHtml(company.symbol)}" aria-label="${watched?'Remove from':'Add to'} watchlist">${watched?'★':'☆'}</button></article>`;
     }
     function renderCompanies() {
       const q = ($('marketSearch')?.value || '').trim().toLowerCase();
@@ -643,6 +690,82 @@
         animateMarketNumber(element, quote && !quote.error ? quote.price : NaN, formatINR, 'company:' + selectedMarketExchange + ':' + symbol);
       });
     }
+
+    const quoteDetailBackdrop=$('quoteDetailBackdrop');
+    const quoteDetailMoney=value=>Number.isFinite(Number(value))?formatINR(Number(value)):'—';
+    function drawQuoteDetailChart(points){
+      const target=$('quoteDetailChart');
+      const valid=points.filter(p=>Number.isFinite(Number(p.price))&&Number(p.price)>0);
+      if(valid.length<2){target.innerHTML='<div class="quote-detail-empty">Not enough archived daily closing prices yet. The chart will fill as authorised daily snapshots are published.</div>';return;}
+      const values=valid.map(p=>Number(p.price)),min=Math.min(...values),max=Math.max(...values),span=max-min||Math.max(max*.01,1);
+      const width=760,height=245,pad=24;
+      const coords=values.map((v,i)=>({x:pad+i*(width-pad*2)/(values.length-1),y:height-pad-(v-min)/span*(height-pad*2)}));
+      const line=coords.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+      const area=line+' L '+coords[coords.length-1].x+' '+(height-pad)+' L '+coords[0].x+' '+(height-pad)+' Z';
+      const first=values[0],last=values[values.length-1],up=last>=first,color=up?'#27b36a':'#e45b69';
+      const labels=valid.map((p,i)=>i===0||i===valid.length-1?'<text x="'+coords[i].x+'" y="'+(height-4)+'" fill="currentColor" font-size="11" text-anchor="'+(i===0?'start':'end')+'">'+escapeHtml(String(p.date||''))+'</text>':'').join('');
+      target.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="none" role="img" aria-label="One-week closing price chart"><defs><linearGradient id="quoteDetailFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".25"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#quoteDetailFill)"/><path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords[coords.length-1].x+'" cy="'+coords[coords.length-1].y+'" r="5" fill="'+color+'"/>'+labels+'</svg>';
+    }
+    async function openCompanyQuote(symbol){
+      const company=companies.find(c=>c.symbol===symbol);if(!company)return;
+      const quote=getDisplayQuote(selectedMarketExchange,symbol);
+      $('quoteDetailTitle').textContent=company.name;
+      $('quoteDetailSubtitle').textContent=selectedMarketExchange+' · '+company.symbol+' · '+company.sector;
+      $('quoteDetailMark').textContent=company.symbol.slice(0,2);
+      $('quoteDetailPrice').textContent=quote&&Number.isFinite(quote.price)?formatINR(quote.price):'—';
+      const hasMove=quote&&Number.isFinite(quote.change)&&Number.isFinite(quote.changePercent);
+      $('quoteDetailMove').textContent=hasMove?(quote.change>=0?'+':'−')+formatINR(Math.abs(quote.change))+' ('+(quote.change>=0?'+':'')+quote.changePercent.toFixed(2)+'%)':'No verified daily change';
+      $('quoteDetailMove').className=hasMove?(quote.change>=0?'quote-up':'quote-down'):'muted';
+      $('quoteDetailDate').textContent=quote?'Historical close · '+(quote.date||'date unavailable')+' · '+(quote.source||'verified snapshot'):'No authorised quote is currently loaded for this company.';
+      $('quoteDetailOpen').textContent=quoteDetailMoney(quote&&quote.open);
+      $('quoteDetailHigh').textContent=quoteDetailMoney(quote&&quote.high);
+      $('quoteDetailLow').textContent=quoteDetailMoney(quote&&quote.low);
+      $('quoteDetailPrev').textContent=quoteDetailMoney(quote&&quote.previousClose);
+      $('quoteDetailChart').innerHTML='<div class="quote-detail-empty">Loading archived daily prices…</div>';
+      quoteDetailBackdrop.classList.add('open');
+      quoteDetailBackdrop.dataset.symbol=symbol;
+      try{
+        const indexUrl=new URL('data/history/index.json',document.baseURI);indexUrl.searchParams.set('v',String(Date.now()));
+        const indexResponse=await fetch(indexUrl.toString(),{cache:'no-store'});
+        if(!indexResponse.ok)throw new Error('No archived daily history index has been published yet.');
+        const historyIndex=await indexResponse.json(),dates=(Array.isArray(historyIndex.dates)?historyIndex.dates:[]).slice(0,5).reverse();
+        const snapshots=await Promise.all(dates.map(async date=>{
+          const url=new URL('data/history/'+encodeURIComponent(date)+'.json',document.baseURI);url.searchParams.set('v',String(Date.now()));
+          const response=await fetch(url.toString(),{cache:'no-store'});if(!response.ok)return null;return response.json();
+        }));
+        const points=snapshots.filter(Boolean).map(snapshot=>{
+          const item=(snapshot.quotes||[]).find(q=>q.key===selectedMarketExchange+':'+symbol);
+          return item?{date:snapshot.dataDate||item.date,price:Number(item.price)}:null;
+        }).filter(Boolean);
+        drawQuoteDetailChart(points);
+        $('quoteDetailHistoryNote').textContent=points.length+' verified daily close(s) found for this company. The chart needs at least two archived sessions; snapshots are delayed by at least 31 days. Older history is not fabricated.';
+      }catch(error){
+        $('quoteDetailChart').innerHTML='<div class="quote-detail-empty">'+escapeHtml(error.message||'Historical chart data is not available yet.')+'</div>';
+        $('quoteDetailHistoryNote').textContent='One-week history archive is populated by the authorised daily snapshot workflow. Existing snapshots are not backfilled automatically.';
+      }
+    }
+    function closeCompanyQuote(){quoteDetailBackdrop.classList.remove('open');}
+    $('quoteDetailClose').addEventListener('click',closeCompanyQuote);
+    quoteDetailBackdrop.addEventListener('click',event=>{if(event.target===quoteDetailBackdrop)closeCompanyQuote();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCompanyQuote();});
+    $('companyList').addEventListener('click',event=>{
+      if(event.target.closest('[data-watch]'))return;
+      const card=event.target.closest('.company-card');if(!card)return;
+      const symbol=card.querySelector('[data-market-symbol]')?.dataset.marketSymbol;
+      if(symbol)openCompanyQuote(symbol);
+    });
+    $('watchlistList').addEventListener('click',event=>{
+      if(event.target.closest('[data-watch]'))return;
+      const card=event.target.closest('.company-card');if(!card)return;
+      const symbol=card.querySelector('[data-market-symbol]')?.dataset.marketSymbol;
+      if(symbol)openCompanyQuote(symbol);
+    });
+    $('moversTable').addEventListener('click',event=>{
+      const row=event.target.closest('tr');if(!row)return;
+      const symbol=row.querySelector('.tag')?.textContent.trim();
+      if(symbol)openCompanyQuote(symbol);
+    });
+
     function renderTopMovers() {
       const container = $('moversTable');
       if (!container) return;
