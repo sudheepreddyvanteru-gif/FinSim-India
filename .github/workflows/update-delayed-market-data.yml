@@ -1,8 +1,9 @@
-name: Update 31+ day delayed market data
+name: Daily update of 31+ day delayed market data
 
 on:
   schedule:
-    - cron: "30 14 * * 1-5"
+    # 20:30 India time, after the NSE/BSE equity market close.
+    - cron: "0 15 * * 1-5"
   workflow_dispatch:
 
 permissions:
