@@ -123,6 +123,7 @@ def equity(payload,exchange,d):
         opening=num(get(r,("OpnPric","OPEN","OPEN_PRICE","Open Price","Opening Price")))
         high=num(get(r,("HghPric","HIGH","HIGH_PRICE","High Price")))
         low=num(get(r,("LwPric","LOW","LOW_PRICE","Low Price")))
+        volume=num(get(r,("TtlTradgVol","TOTTRDQTY","Total Traded Quantity","Volume","Total Traded Volume","TRDQTY")))
         if not s or close is None or close<=0: continue
         change=close-prev if prev not in (None,0) else None
         key=exchange+":"+s
@@ -132,6 +133,7 @@ def equity(payload,exchange,d):
           "open":round(opening,4) if opening is not None else None,
           "high":round(high,4) if high is not None else None,
           "low":round(low,4) if low is not None else None,
+          "volume":int(volume) if volume is not None and volume>=0 else None,
           "change":round(change,4) if change is not None else None,
           "changePercent":round(change/prev*100,6) if change is not None else None,
           "date":d.isoformat(),"source":"Official "+exchange+" historical cash-equity bhavcopy"}
@@ -249,7 +251,7 @@ def main():
                 with open(path,"w",encoding="utf-8") as f:
                     json.dump(value,f,ensure_ascii=False,separators=(",",":")); f.write("\n")
             write_json(OUT,data)
-            # Preserve the most recent ten authorised trading-day snapshots for the 1W chart.
+            # Keep a short daily snapshot window for compatibility with older page versions.
             archive_path=os.path.join(HISTORY_DIR,data["dataDate"]+".json")
             write_json(archive_path,data)
             dates=sorted([name[:-5] for name in os.listdir(HISTORY_DIR)
@@ -258,9 +260,38 @@ def main():
                 try: os.remove(os.path.join(HISTORY_DIR,old_date+".json"))
                 except FileNotFoundError: pass
             dates=dates[:10]
+
+            # Preserve daily OHLCV for the 50 tracked NIFTY constituents on both exchanges
+            # (where matched) plus NIFTY 50 and SENSEX. Keep at most five annual files.
+            tracked=[item for item in data["quotes"] if
+                     (item.get("type")=="equity" and item.get("symbol") in SYMBOLS) or
+                     (item.get("type")=="index" and item.get("symbol") in {"^NSEI","^BSESN"})]
+            year_path=os.path.join(HISTORY_DIR,str(d.year)+".json")
+            year_quotes=[]
+            if os.path.exists(year_path):
+                with open(year_path,"r",encoding="utf-8") as f:
+                    previous=json.load(f)
+                year_quotes=previous.get("quotes",[]) if isinstance(previous,dict) else []
+            by_day_key={(item.get("date"),item.get("key")):item for item in year_quotes if isinstance(item,dict)}
+            for item in tracked:
+                by_day_key[(item.get("date"),item.get("key"))]=item
+            annual={"schemaVersion":1,"year":d.year,"updatedAt":datetime.now(timezone.utc).isoformat(),
+                    "quoteCount":len(by_day_key),
+                    "quotes":sorted(by_day_key.values(),key=lambda item:(str(item.get("date","")),str(item.get("key",""))))}
+            with open(year_path,"w",encoding="utf-8") as f:
+                json.dump(annual,f,ensure_ascii=False,indent=2); f.write("\n")
+
+            years=sorted([int(name[:-5]) for name in os.listdir(HISTORY_DIR)
+                          if re.fullmatch(r"\d{4}\.json",name)],reverse=True)
+            for old_year in years[5:]:
+                try: os.remove(os.path.join(HISTORY_DIR,str(old_year)+".json"))
+                except FileNotFoundError: pass
+            years=years[:5]
             write_json(os.path.join(HISTORY_DIR,"index.json"),{
-                "schemaVersion":1,"updatedAt":datetime.now(timezone.utc).isoformat(),"dates":dates})
-            print("Published "+str(data["quoteCount"])+" quotes for "+data["dataDate"]+"; lag "+str(data["lagDays"])+" days; retained "+str(len(dates))+" history snapshots.")
+                "schemaVersion":2,"updatedAt":datetime.now(timezone.utc).isoformat(),
+                "dates":dates,"years":years})
+            print("Published "+str(data["quoteCount"])+" quotes for "+data["dataDate"]+
+                  "; archived "+str(len(tracked))+" daily records in "+str(len(years))+" year file(s).")
             return 0
         except Exception as e: errors.append(d.isoformat()+": "+str(e))
     print("No complete NSE/BSE dataset found:\n"+"\n".join(errors))
