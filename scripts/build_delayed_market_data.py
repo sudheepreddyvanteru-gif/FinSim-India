@@ -262,7 +262,8 @@ def main():
             dates=dates[:10]
 
             # Preserve daily OHLCV for the 50 tracked NIFTY constituents on both exchanges
-            # (where matched) plus NIFTY 50 and SENSEX. Keep at most five annual files.
+            # (where matched) plus NIFTY 50 and SENSEX. Keep six calendar-year files so a
+            # rolling five-year window remains complete across year boundaries.
             tracked=[item for item in data["quotes"] if
                      (item.get("type")=="equity" and item.get("symbol") in SYMBOLS) or
                      (item.get("type")=="index" and item.get("symbol") in {"^NSEI","^BSESN"})]
@@ -283,10 +284,10 @@ def main():
 
             years=sorted([int(name[:-5]) for name in os.listdir(HISTORY_DIR)
                           if re.fullmatch(r"\d{4}\.json",name)],reverse=True)
-            for old_year in years[5:]:
+            for old_year in years[6:]:
                 try: os.remove(os.path.join(HISTORY_DIR,str(old_year)+".json"))
                 except FileNotFoundError: pass
-            years=years[:5]
+            years=years[:6]
             write_json(os.path.join(HISTORY_DIR,"index.json"),{
                 "schemaVersion":2,"updatedAt":datetime.now(timezone.utc).isoformat(),
                 "dates":dates,"years":years})
