@@ -48,6 +48,15 @@
     .history-status{min-height:18px;margin:10px 2px 0;color:var(--muted);font-size:10px;line-height:1.5}
     .history-status.error{color:#ff9aa8}
     .history-status.good{color:#65dfb5}
+    .history-record-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 2px 9px}
+    .history-record-head strong{font-size:12px}.history-record-head span{font-size:10px;color:var(--muted)}
+    .history-table-wrap{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:11px;background:#0d1727}
+    .history-table{min-width:760px}.history-table th{position:sticky;top:0;z-index:1;background:#162238}
+    .history-table td{font-variant-numeric:tabular-nums}.history-table tbody tr:hover td{background:#17243a}
+    .history-table .history-date{color:#dce6f8;font-weight:750}
+    .history-table .history-volume{color:var(--muted);text-align:right}
+    .history-table .history-no-change{color:var(--muted)}
+
     @media(max-width:640px){.history-overlay{padding:8px}.history-dialog{max-height:96vh;border-radius:14px}.history-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.history-toolbar{align-items:flex-start;flex-direction:column}.history-chart-wrap{height:310px}}
 
     .trade-btn:hover{background:#2d8063}.holding-empty{padding:22px;text-align:center;color:var(--muted);font-size:11px}.pnl-positive{color:var(--green)!important}.pnl-negative{color:var(--red)!important}.company-card{flex-wrap:wrap}.company-quote{min-width:110px}
@@ -204,7 +213,9 @@
       <div class="history-toolbar"><div class="history-ranges" aria-label="History range">
         <button class="history-tool active" type="button" data-history-range="1d">1D</button><button class="history-tool" type="button" data-history-range="5d">1W</button><button class="history-tool" type="button" data-history-range="1mo">1M</button><button class="history-tool" type="button" data-history-range="3mo">3M</button><button class="history-tool" type="button" data-history-range="1y">1Y</button><button class="history-tool" type="button" data-history-range="5y">5Y</button>
       </div><div class="history-modes" aria-label="Chart type"><button class="history-tool active" type="button" data-history-mode="line">Line</button><button class="history-tool" type="button" data-history-mode="candle">Candles</button></div></div>
-      <div class="history-chart-wrap"><canvas id="historyCanvas" role="img" aria-label="Historical price chart"></canvas></div>
+      <div class="history-chart-wrap"><canvas id="historyCanvas" role="img" aria-label="Historical price chart with each available price point marked"></canvas></div>
+      <div class="history-record-head"><strong>Daily price history</strong><span id="historyRecordCount">No daily records loaded</span></div>
+      <div class="history-table-wrap" id="historyTableWrap"><table class="history-table"><thead><tr><th>Date</th><th>Open (₹)</th><th>High (₹)</th><th>Low (₹)</th><th>Close (₹)</th><th>Day change</th><th>Volume</th></tr></thead><tbody id="historyRows"><tr><td colspan="7" class="muted">Daily records will appear here.</td></tr></tbody></table></div>
       <p class="history-status" id="historyStatus" role="status" aria-live="polite">Choose a period to load historical prices.</p>
     </section>
   </div>
@@ -537,7 +548,7 @@
 
     // Historical chart uses returned OHLC values, never generated/sample prices.
     // Yahoo's public chart feed and the CORS relay are unofficial and may fail.
-    const historyRanges={'1d':{label:'1 day',interval:'5m'},'5d':{label:'1 week',interval:'15m'},'1mo':{label:'1 month',interval:'1d'},'3mo':{label:'3 months',interval:'1d'},'1y':{label:'1 year',interval:'1d'},'5y':{label:'5 years',interval:'1wk'}};
+    const historyRanges={'1d':{label:'1 day (intraday)',interval:'5m'},'5d':{label:'1 week (daily)',interval:'1d'},'1mo':{label:'1 month (daily)',interval:'1d'},'3mo':{label:'3 months (daily)',interval:'1d'},'1y':{label:'1 year (daily)',interval:'1d'},'5y':{label:'5 years (daily)',interval:'1d'}};
     let historySelection={symbol:'',name:'',type:'equity',range:'1d',mode:'line',serial:0,points:[]};
     function historyFormatPrice(v){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);}
     function historyDateLabel(t,r){const d=new Date(t*1000);return r==='1d'||r==='5d'?d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):r==='5y'?d.toLocaleDateString('en-IN',{month:'short',year:'2-digit'}):d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});}
@@ -552,6 +563,30 @@
       $('historyLatest').textContent=historyFormatPrice(last.close);
       $('historyChange').textContent=(diff>=0?'+':'−')+historyFormatPrice(Math.abs(diff))+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
       $('historyChange').className=diff>=0?'quote-up':'quote-down';$('historyHigh').textContent=historyFormatPrice(high);$('historyLow').textContent=historyFormatPrice(low);
+    }
+    function historyFormatVolume(value){
+      return Number.isFinite(value) && value > 0 ? new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(value) : '—';
+    }
+    function renderHistoryRows(points){
+      const body=$('historyRows'),count=$('historyRecordCount');
+      if(!body||!count)return;
+      count.textContent=points.length ? points.length+' trading-day records' : 'No daily records loaded';
+      if(!points.length){
+        body.innerHTML='<tr><td colspan="7" class="muted">No daily history is available for this period.</td></tr>';
+        return;
+      }
+      const rows=points.map((p,i)=>{
+        const previous=i>0?points[i-1].close:NaN;
+        const change=Number.isFinite(previous)?p.close-previous:NaN;
+        const pct=Number.isFinite(change)&&previous?change/previous*100:NaN;
+        const changeMarkup=Number.isFinite(change)
+          ? '<span class="'+(change>=0?'quote-up':'quote-down')+'">'+(change>=0?'+':'−')+historyFormatPrice(Math.abs(change))+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)</span>'
+          : '<span class="history-no-change">—</span>';
+        const date=new Date(p.time*1000).toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+        const cell=v=>Number.isFinite(v)?historyFormatPrice(v):'—';
+        return {time:p.time,html:'<tr><td class="history-date">'+date+'</td><td>'+cell(p.open)+'</td><td>'+cell(p.high)+'</td><td>'+cell(p.low)+'</td><td><strong>'+cell(p.close)+'</strong></td><td>'+changeMarkup+'</td><td class="history-volume">'+historyFormatVolume(p.volume)+'</td></tr>'};
+      }).reverse();
+      body.innerHTML=rows.map(r=>r.html).join('');
     }
     function drawHistoryChart(){
       const canvas=$('historyCanvas');if(!canvas)return;
@@ -575,12 +610,12 @@
         const rising=pts[pts.length-1].close>=pts[0].close,color=rising?'#42d6a0':'#ff7d91',firstX=x(0),lastX=x(pts.length-1);
         const gradient=ctx.createLinearGradient(0,pad.top,0,pad.top+plotH);gradient.addColorStop(0,rising?'rgba(66,214,160,.25)':'rgba(255,125,145,.22)');gradient.addColorStop(1,'rgba(10,20,35,0)');
         ctx.beginPath();pts.forEach((p,i)=>{if(i===0)ctx.moveTo(x(i),y(p.close));else ctx.lineTo(x(i),y(p.close));});ctx.lineTo(lastX,pad.top+plotH);ctx.lineTo(firstX,pad.top+plotH);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();
-        ctx.beginPath();pts.forEach((p,i)=>{if(i===0)ctx.moveTo(x(i),y(p.close));else ctx.lineTo(x(i),y(p.close));});ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();ctx.beginPath();ctx.arc(lastX,y(pts[pts.length-1].close),3.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+        ctx.beginPath();pts.forEach((p,i)=>{if(i===0)ctx.moveTo(x(i),y(p.close));else ctx.lineTo(x(i),y(p.close));});ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(x(i),y(p.close),pts.length>250?1.25:2.2,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();});ctx.beginPath();ctx.arc(lastX,y(pts[pts.length-1].close),3.8,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
       }
     }
     async function loadHistoryRange(){
       const serial=++historySelection.serial,range=historySelection.range,config=historyRanges[range],yahoo=historySelection.symbol.startsWith('^')?historySelection.symbol:quoteSymbol(historySelection.symbol);
-      historySelection.points=[];resetHistoryStats();drawHistoryChart();setHistoryStatus('Loading '+config.label+' of historical data…');
+      historySelection.points=[];resetHistoryStats();renderHistoryRows([]);drawHistoryChart();setHistoryStatus('Loading '+config.label+' of historical data…');
       const endpoint=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahoo)}?range=${range}&interval=${config.interval}&events=history`;
       try{
         const response=await fetch('https://proxy.cors.dev/'+endpoint,{credentials:'omit',cache:'no-store'}),body=await response.json().catch(()=>null);
@@ -589,10 +624,10 @@
         const timestamps=result.timestamp||[],q=result.indicators?.quote?.[0]||{};
         const points=timestamps.map((time,i)=>({time,open:q.open?.[i]==null?NaN:Number(q.open[i]),high:q.high?.[i]==null?NaN:Number(q.high[i]),low:q.low?.[i]==null?NaN:Number(q.low[i]),close:q.close?.[i]==null?NaN:Number(q.close[i]),volume:q.volume?.[i]==null?0:Number(q.volume[i])})).filter(p=>Number.isFinite(p.close));
         if(serial!==historySelection.serial)return;if(!points.length)throw new Error('No historical prices were returned for this company and period.');
-        historySelection.points=points;updateHistoryStats(points);drawHistoryChart();
+        historySelection.points=points;updateHistoryStats(points);renderHistoryRows(points);drawHistoryChart();
         const latest=new Date(points[points.length-1].time*1000).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
-        setHistoryStatus(points.length+' historical points · latest point '+latest+'. Yahoo Finance chart data via an unofficial relay; values may be delayed.','good');
-      }catch(error){if(serial!==historySelection.serial)return;historySelection.points=[];resetHistoryStats();drawHistoryChart();setHistoryStatus('History could not be loaded: '+(error.message||'Unknown error')+' Try another period or check the connection.','error');}
+        setHistoryStatus(points.length+' historical points · latest point '+latest+'. Yahoo Finance chart data via an unofficial relay; values may be delayed. Each row is a returned trading session; weekends and market holidays have no traded-price row.','good');
+      }catch(error){if(serial!==historySelection.serial)return;historySelection.points=[];resetHistoryStats();renderHistoryRows([]);drawHistoryChart();setHistoryStatus('History could not be loaded: '+(error.message||'Unknown error')+' Try another period or check the connection.','error');}
     }
     function openHistory(symbol,name,type='equity'){
       if(!symbol||!$('historyModal'))return;
