@@ -708,9 +708,6 @@
     }
 
     const quoteDetailBackdrop=$('quoteDetailBackdrop');
-    const quoteDetailMoney=value=>value!==null&&value!==undefined&&Number.isFinite(Number(value))?formatINR(Number(value)):'—';
-
-    const quoteDetailBackdrop=$('quoteDetailBackdrop');
     const quoteDetailMoney=(value,isIndex=false)=>value!==null&&value!==undefined&&Number.isFinite(Number(value))?(isIndex?formatIndex(Number(value)):formatINR(Number(value))):'—';
     const quoteDetailRangeCounts={'1w':5,'1m':22,'3m':66,'1y':252,'5y':1260};
     let quoteDetailRange='1w';
@@ -736,8 +733,8 @@
       count.textContent=points.length?points.length+' daily records':'No daily records loaded';
       if(!points.length){body.innerHTML='<tr><td colspan="7" class="quote-detail-empty">No archived daily records available for this period.</td></tr>';return;}
       const rows=points.map((p,i)=>{
-        const change=Number.isFinite(Number(p.change))?Number(p.change):(i>0?Number(p.price)-Number(points[i-1].price):NaN);
-        const pct=Number.isFinite(Number(p.changePercent))?Number(p.changePercent):(i>0&&Number(points[i-1].price)?change/Number(points[i-1].price)*100:NaN);
+        const change=p.change!==null&&p.change!==undefined&&Number.isFinite(Number(p.change))?Number(p.change):(i>0?Number(p.price)-Number(points[i-1].price):NaN);
+        const pct=p.changePercent!==null&&p.changePercent!==undefined&&Number.isFinite(Number(p.changePercent))?Number(p.changePercent):(i>0&&Number(points[i-1].price)?change/Number(points[i-1].price)*100:NaN);
         const format=v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))?quoteDetailMoney(Number(v),isIndex):'—';
         const changeText=Number.isFinite(change)?'<span class="'+(change>=0?'quote-up':'quote-down')+'">'+(change>=0?'+':'−')+format(Math.abs(change))+(Number.isFinite(pct)?' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)':'')+'</span>':'<span class="muted">—</span>';
         const date=new Date((p.date||'')+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
