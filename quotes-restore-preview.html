@@ -610,7 +610,7 @@
     document.querySelectorAll('[data-history-mode]').forEach(button=>button.addEventListener('click',()=>{historySelection.mode=button.dataset.historyMode;document.querySelectorAll('[data-history-mode]').forEach(b=>b.classList.toggle('active',b===button));drawHistoryChart();}));
     document.addEventListener('keydown',event=>{
       if(event.key==='Escape'&&!$('historyModal').classList.contains('hidden'))closeHistory();
-      if((event.key==='Enter'||event.key===' ')&&event.target.closest('[data-chart-symbol]')){event.preventDefault();const item=event.target.closest('[data-chart-symbol]');openHistory(item.dataset.chartSymbol,item.dataset.chartName,item.dataset.chartType);}
+      if((event.key==='Enter'||event.key===' ')&&event.target.closest('[data-chart-symbol]')&&!event.target.closest('[data-watch]')){event.preventDefault();const item=event.target.closest('[data-chart-symbol]');openHistory(item.dataset.chartSymbol,item.dataset.chartName,item.dataset.chartType);}
     });
     if(window.ResizeObserver){const observer=new ResizeObserver(()=>{if(!$('historyModal').classList.contains('hidden'))drawHistoryChart();});observer.observe($('historyCanvas'));}
     else window.addEventListener('resize',()=>{if(!$('historyModal').classList.contains('hidden'))drawHistoryChart();});
