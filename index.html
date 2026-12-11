@@ -423,7 +423,7 @@
       </div>
       <div class="quote-detail-price"><strong id="quoteDetailPrice">—</strong><span id="quoteDetailMove" class="muted">No quote available</span></div>
       <div class="quote-detail-sub" id="quoteDetailDate">Waiting for verified market data</div>
-      <div class="quote-detail-range" id="quoteDetailRanges" aria-label="Daily history range"><button type="button" class="active" data-quote-range="1w">1W</button><button type="button" data-quote-range="1m">1M</button><button type="button" data-quote-range="3m">3M</button><button type="button" data-quote-range="1y">1Y</button><button type="button" data-quote-range="5y">5Y</button></div>
+      <div class="quote-detail-range" id="quoteDetailRanges" aria-label="Daily history range"><button type="button" class="active" data-quote-range="1d">1D</button><button type="button" data-quote-range="1w">1W</button><button type="button" data-quote-range="1m">1M</button><button type="button" data-quote-range="3m">3M</button><button type="button" data-quote-range="1y">1Y</button><button type="button" data-quote-range="5y">5Y</button></div>
       <div class="quote-detail-chart" id="quoteDetailChart"><div class="quote-detail-empty">Daily chart appears when authorised historical records are available.</div></div>
       <div class="quote-history-table-head"><strong>Daily price history</strong><span id="quoteDetailRowsCount">No daily records loaded</span></div>
       <div class="quote-history-table-wrap"><table class="quote-history-table"><thead><tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Change</th><th>Volume</th></tr></thead><tbody id="quoteDetailRows"><tr><td colspan="7" class="quote-detail-empty">Daily records will appear here.</td></tr></tbody></table></div>
@@ -709,7 +709,7 @@
 
     const quoteDetailBackdrop=$('quoteDetailBackdrop');
     const quoteDetailMoney=(value,isIndex=false)=>value!==null&&value!==undefined&&Number.isFinite(Number(value))?(isIndex?formatIndex(Number(value)):formatINR(Number(value))):'—';
-    const quoteDetailRangeCounts={'1w':5,'1m':22,'3m':66,'1y':252,'5y':1260};
+    const quoteDetailRangeCounts={'1d':1,'1w':5,'1m':22,'3m':66,'1y':252,'5y':1260};
     let quoteDetailRange='1w';
     let quoteDetailLoadToken=0;
     function drawQuoteDetailChart(points,isIndex=false){
@@ -718,7 +718,7 @@
       if(!valid.length){target.innerHTML='<div class="quote-detail-empty">No daily historical prices are available for this period yet.</div>';return;}
       const values=valid.map(p=>Number(p.price)),min=Math.min(...values),max=Math.max(...values),span=max-min||Math.max(max*.01,1);
       const width=760,height=245,pad={left:38,right:28,top:18,bottom:36};
-      const coords=values.map((v,i)=>({x:pad.left+(valid.length===1?0:i*(width-pad.left-pad.right)/(valid.length-1)),y:height-pad.bottom-(v-min)/span*(height-pad.top-pad.bottom)}));
+      const coords=values.map((v,i)=>({x:pad.left+(valid.length===1?(width-pad.left-pad.right)/2:i*(width-pad.left-pad.right)/(valid.length-1)),y:height-pad.bottom-(v-min)/span*(height-pad.top-pad.bottom)}));
       const line=coords.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
       const area=line+' L '+coords[coords.length-1].x+' '+(height-pad.bottom)+' L '+coords[0].x+' '+(height-pad.bottom)+' Z';
       const up=values[values.length-1]>=values[0],color=up?'#35c99a':'#ee6978';
@@ -756,7 +756,7 @@
         const historyIndex=await indexResponse.json();
         let points=[];
         if(Array.isArray(historyIndex.years)&&historyIndex.years.length){
-          const years=historyIndex.years.slice(0,5);
+          const years=historyIndex.years.slice(0,6);
           const yearFiles=await Promise.all(years.map(async year=>{
             const url=new URL('data/history/'+encodeURIComponent(String(year))+'.json',document.baseURI);url.searchParams.set('v',String(Date.now()));
             const response=await fetch(url.toString(),{cache:'no-store'});if(!response.ok)return null;return response.json();
